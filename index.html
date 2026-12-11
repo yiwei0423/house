@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>淡水四季之旅購屋比較：最划算的四間</title>
+<style>
+  :root{
+    --ink:#1c2430; --muted:#667085; --line:#e4e7ec; --bg:#f4f6f8; --card:#ffffff;
+    --brand:#0f766e; --brand-soft:#e6f4f2; --brand-ink:#0b4f4a;
+    --south:#b45309; --south-soft:#fff4e5; --north:#1d4ed8; --north-soft:#e8efff;
+    --pro:#15803d; --con:#b42318; --radius:14px;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Hero */
+  header.hero{background:linear-gradient(135deg,#0b4f4a 0%,#0f766e 55%,#14958a 100%);color:#fff;padding:44px 0 72px}
+  .hero .eyebrow{font-size:.85rem;letter-spacing:.08em;opacity:.85}
+  .hero h1{margin:6px 0 10px;font-size:clamp(1.6rem,4.2vw,2.4rem);line-height:1.3}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.82rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)}
+
+  /* Nav */
+  nav.toc{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+  nav.toc .wrap::-webkit-scrollbar{display:none}
+  nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.9rem;padding:6px 12px;border-radius:999px}
+  nav.toc a:hover{background:var(--brand-soft);color:var(--brand-ink)}
+
+  main{margin-top:-48px;padding-bottom:64px}
+  section{margin-top:28px}
+  h2{font-size:1.3rem;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--brand)}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+
+  /* Lead */
+  .lead{font-size:1.05rem}
+  .lead strong{color:var(--brand-ink)}
+
+  /* Rank cards */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+  .home{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;position:relative;border-top:4px solid var(--line);display:flex;flex-direction:column}
+  .home.top{border-top-color:var(--brand)}
+  .home .r{font-size:.8rem;color:var(--muted)}
+  .home h3{margin:2px 0 8px;font-size:1.12rem}
+  .home .price{font-size:1.45rem;font-weight:800;color:var(--brand-ink);line-height:1.2}
+  .home .price small{font-size:.8rem;font-weight:500;color:var(--muted);display:block}
+  .home dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.88rem}
+  .home dt{color:var(--muted)} .home dd{margin:0;text-align:right}
+  .best{position:absolute;top:14px;right:14px;background:var(--brand);color:#fff;font-size:.75rem;padding:2px 10px;border-radius:999px}
+
+  .tag{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .tag.s{background:var(--south-soft);color:var(--south)}
+  .tag.n{background:var(--north-soft);color:var(--north)}
+  .rank{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.8rem;margin-right:8px;flex:0 0 auto}
+  .note{color:var(--muted);font-size:.85rem}
+
+  /* Tables */
+  .table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+  th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{background:#f8fafb;color:var(--muted);font-weight:600;font-size:.82rem;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcfc}
+  .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.key{font-weight:700;color:var(--brand-ink)}
+  .name{display:flex;align-items:flex-start}
+
+  /* Pros / cons */
+  .pc{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+  .pc .panel h3{margin:0 0 4px;display:flex;align-items:center;font-size:1.08rem}
+  .owner{margin:8px 0 10px;padding:8px 12px;background:#f8fafb;border-radius:8px;font-size:.9rem}
+  .pc ul{list-style:none;margin:0;padding:0}
+  .pc li{position:relative;padding:4px 0 4px 26px;font-size:.94rem}
+  .pc li::before{position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff}
+  .pc li.pro::before{content:"✓";background:var(--pro)}
+  .pc li.con::before{content:"✕";background:var(--con)}
+  .comps{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.88rem;color:#344054}
+
+  ul.list{margin:14px 0 0;padding-left:20px} ul.list li{margin:4px 0}
+  .bars{display:flex;align-items:flex-end;gap:12px;height:170px;margin:12px 0 4px;padding:0 4px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar i{display:block;width:100%;max-width:64px;border-radius:6px 6px 0 0;background:#9fd3cd}
+  .bar.peak i{background:var(--brand)}
+  .bar b{font-size:.85rem;margin-bottom:4px}
+  .bar span{font-size:.8rem;color:var(--muted);margin-top:4px}
+
+  footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 0 40px}
+
+  /* Tablet */
+  @media (max-width:960px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  /* Phone: tables become stacked cards */
+  @media (max-width:680px){
+    .wrap{padding:0 14px}
+    header.hero{padding:32px 0 64px}
+    .panel{padding:16px}
+    .grid,.pc{grid-template-columns:1fr}
+    .table-wrap{border:none;overflow:visible}
+    table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+    table.stack thead{display:none}
+    table.stack{background:transparent}
+    table.stack tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:6px 4px;box-shadow:var(--shadow)}
+    table.stack td{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:8px 12px;text-align:right}
+    table.stack td:last-child{border-bottom:none}
+    table.stack td::before{content:attr(data-label);color:var(--muted);font-size:.82rem;text-align:left;flex:0 0 auto}
+    table.stack td:first-child{font-size:1.02rem;font-weight:700;justify-content:flex-start;text-align:left}
+    table.stack td:first-child::before{display:none}
+    table.stack td.wide{flex-direction:column;text-align:left;gap:2px}
+    .bars{height:140px;gap:6px}
+  }
+  @media print{
+    body{background:#fff} nav.toc{display:none}
+    header.hero{background:#fff;color:var(--ink);padding:0 0 12px}
+    .chip{border-color:var(--line);background:#f4f6f8}
+    main{margin-top:0} .panel,.home{box-shadow:none;border:1px solid var(--line)}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">台北灣五期・四季之旅｜淡水區新市一路一段</div>
+    <h1>淡水四季之旅購屋比較：最划算的四間</h1>
+    <div class="meta">
+      <span class="chip">資料日期 2026-12-11</span>
+      <span class="chip">自住</span>
+      <span class="chip">全部重新裝潢</span>
+      <span class="chip">主建物 26 坪以上</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">結論</a><a href="#compare">比較總表</a><a href="#proscons">優缺點</a>
+  <a href="#offer">出價策略</a><a href="#loan">房貸試算</a><a href="#market">市場</a>
+  <a href="#todo">待確認</a><a href="#sources">資料來源</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="summary">
+  <div class="panel lead">
+    <strong>結論：</strong>預算在 1,600 萬以內，首選 <strong>176 號 16 樓</strong>（朝南、高樓層、屋況好），目標成交價 1,520～1,550 萬；其次是<strong>貓咪（130 號 7 樓）</strong>（總價最低、每坪室內價最便宜），目標 1,420～1,440 萬。預算可以到 1,850 萬左右，<strong>196 號 16 樓</strong>同樣朝南高樓層，室內多 6 坪，開價最接近行情。四間開價都偏高，合理價格約比開價低 3～12%。
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="home top">
+      <span class="best">首選</span>
+      <div class="r">第 1 名</div>
+      <h3>176 號 16 樓</h3>
+      <div><span class="tag s">朝南</span> <span class="note">16／17 樓・4 房</span></div>
+      <div class="price" style="margin-top:10px">1,520～1,550 萬<small>目標成交（開價 1,688 萬）</small></div>
+      <dl><dt>室內</dt><dd>32.1 坪</dd><dt>每坪室內價</dt><dd>48.1 萬</dd><dt>屋主購入</dt><dd>1,088 萬・約 7 年</dd></dl>
+    </div>
+    <div class="home">
+      <div class="r">第 2 名</div>
+      <h3>貓咪（130 號 7 樓）</h3>
+      <div><span class="tag n">朝北</span> <span class="note">7／22 樓・3 房</span></div>
+      <div class="price" style="margin-top:10px">1,420～1,440 萬<small>目標成交（開價 1,598 萬）</small></div>
+      <dl><dt>室內</dt><dd>32.2 坪</dd><dt>每坪室內價</dt><dd>44.6 萬</dd></dl>
+    </div>
+    <div class="home">
+      <div class="r">第 3 名</div>
+      <h3>196 號 16 樓</h3>
+      <div><span class="tag s">朝南</span> <span class="note">16／18 樓・4 房</span></div>
+      <div class="price" style="margin-top:10px">1,780～1,820 萬<small>目標成交（開價 1,888 萬）</small></div>
+      <dl><dt>室內</dt><dd>38.2 坪</dd><dt>每坪室內價</dt><dd>47.8 萬</dd><dt>屋主購入</dt><dd>1,508 萬・約 9.5 年</dd></dl>
+    </div>
+    <div class="home">
+      <div class="r">第 4 名</div>
+      <h3>236 號 18 樓</h3>
+      <div><span class="tag n">朝北</span> <span class="note">18／22 樓・4 房</span></div>
+      <div class="price" style="margin-top:10px">1,650～1,680 萬<small>目標成交（開價 1,888 萬）</small></div>
+      <dl><dt>室內</dt><dd>37.6 坪</dd><dt>每坪室內價</dt><dd>44.6 萬</dd><dt>屋主購入</dt><dd>1,190 萬・約 10 年</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>四間比較總表</h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr>
+          <th>物件</th><th>座向</th><th>格局</th><th class="num">主建物</th><th class="num">室內（主＋附屬）</th>
+          <th class="num">開價</th><th class="num">合理價格</th><th class="num">目標成交</th><th class="num">每坪室內價</th><th>屋主購入</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="name"><span class="rank">1</span><span>176 號 16 樓<br><span class="note">16／17 樓</span></span></span></td>
+            <td data-label="座向"><span class="tag s">朝南</span></td><td data-label="格局">4 房</td>
+            <td data-label="主建物" class="num">28.27 坪</td><td data-label="室內" class="num">32.1 坪</td>
+            <td data-label="開價" class="num">1,688 萬</td><td data-label="合理價格" class="num">1,520～1,570 萬</td>
+            <td data-label="目標成交" class="num key">1,520～1,550 萬</td><td data-label="每坪室內價" class="num">48.1 萬</td>
+            <td data-label="屋主購入">1,088 萬<br><span class="note">2019/09・約 7 年</span></td>
+          </tr>
+          <tr>
+            <td><span class="name"><span class="rank">2</span><span>貓咪（130 號 7 樓）<br><span class="note">7／22 樓</span></span></span></td>
+            <td data-label="座向"><span class="tag n">朝北</span></td><td data-label="格局">3 房<br><span class="note">原 4 房打通</span></td>
+            <td data-label="主建物" class="num">28.27 坪</td><td data-label="室內" class="num">32.2 坪</td>
+            <td data-label="開價" class="num">1,598 萬</td><td data-label="合理價格" class="num">1,420～1,450 萬</td>
+            <td data-label="目標成交" class="num key">1,420～1,440 萬</td><td data-label="每坪室內價" class="num">44.6 萬</td>
+            <td data-label="屋主購入"></td>
+          </tr>
+          <tr>
+            <td><span class="name"><span class="rank">3</span><span>196 號 16 樓<br><span class="note">16／18 樓</span></span></span></td>
+            <td data-label="座向"><span class="tag s">朝南</span></td><td data-label="格局">4 房</td>
+            <td data-label="主建物" class="num">34.88 坪</td><td data-label="室內" class="num">38.2 坪</td>
+            <td data-label="開價" class="num">1,888 萬</td><td data-label="合理價格" class="num">1,800～1,850 萬</td>
+            <td data-label="目標成交" class="num key">1,780～1,820 萬</td><td data-label="每坪室內價" class="num">47.8 萬</td>
+            <td data-label="屋主購入">1,508 萬<br><span class="note">2017/05・約 9.5 年</span></td>
+          </tr>
+          <tr>
+            <td><span class="name"><span class="rank">4</span><span>236 號 18 樓<br><span class="note">18／22 樓</span></span></span></td>
+            <td data-label="座向"><span class="tag n">朝北</span></td><td data-label="格局">4 房</td>
+            <td data-label="主建物" class="num">33.37 坪</td><td data-label="室內" class="num">37.6 坪</td>
+            <td data-label="開價" class="num">1,888 萬</td><td data-label="合理價格" class="num">1,650～1,700 萬</td>
+            <td data-label="目標成交" class="num key">1,650～1,680 萬</td><td data-label="每坪室內價" class="num">44.6 萬</td>
+            <td data-label="屋主購入">1,190 萬<br><span class="note">2016/12 向建商購入・約 10 年</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">四間都含一個車位。「室內」＝主建物＋附屬建物（陽台等），是實際能使用的面積。每坪室內價以合理價格中間值計算。排序依推薦順序，不是依每坪價格。屋主購入價來自實價登錄（含車位）。</p>
+  </div>
+</section>
+
+<section id="proscons">
+  <h2>各間優缺點</h2>
+  <div class="pc">
+    <div class="panel">
+      <h3><span class="rank">1</span>176 號 16 樓 <span class="tag s" style="margin-left:8px">朝南</span></h3>
+      <div class="owner"><strong>屋主購入：</strong>2019 年 9 月，1,088 萬（含車位），持有約 7 年</div>
+      <ul>
+        <li class="pro">朝南：冬天有日照，比較暖、比較乾，衣服好曬</li>
+        <li class="pro">高樓層（16／17），屋況比貓咪好</li>
+        <li class="pro">屋主以 1,500 萬賣仍賺約 400 萬，降價空間大</li>
+        <li class="pro">持有超過 5 年；若設籍自住滿 6 年，獲利 400 萬內免房地合一稅，降價對屋主不痛</li>
+        <li class="pro">坡道平面車位（8.83 坪）</li>
+        <li class="con">屋主在屋內抽菸，重新裝潢時要處理菸味（封閉底漆、冷氣深度清洗）</li>
+        <li class="con">屋主不缺錢、可以繼續住，議價要慢慢磨；屋主朋友估價 1,622 萬是屋主心中的期待</li>
+      </ul>
+      <div class="comps"><strong>同棟同朝向成交：</strong>13 樓 1,485 萬（2024/07）、3 樓 1,450 萬（2024/01）。同位置朝南的 108 號：5 樓 1,508 萬（2026/08）、15 樓 1,555 萬（2025/02）。</div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="rank">2</span>貓咪（130 號 7 樓） <span class="tag n" style="margin-left:8px">朝北</span></h3>
+      <ul style="margin-top:10px">
+        <li class="pro">四間中總價最低，每坪室內價也最便宜之一</li>
+        <li class="pro">屋主持有約 2 年，房仲說之前資金周轉較緊</li>
+        <li class="pro">本來就要裝雙層氣密窗和除濕機，朝北的缺點大多能補</li>
+        <li class="con">朝北：冬天照不到太陽，東北季風正面吹</li>
+        <li class="con">低樓層（7／22），以後轉手較慢</li>
+        <li class="con">目前有房客，屋況較亂；兩房被打通，裝潢時可補回隔間</li>
+      </ul>
+      <div class="comps"><strong>同棟同朝向成交：</strong>10 樓 1,460 萬（2026/03）、20 樓 1,708 萬（2025/03，行情最熱時）。房仲說可殺到 1,450 萬，約等於行情上限。</div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="rank">3</span>196 號 16 樓 <span class="tag s" style="margin-left:8px">朝南</span></h3>
+      <div class="owner"><strong>屋主購入：</strong>2017 年 5 月，1,508 萬（含車位 120 萬），持有約 9.5 年</div>
+      <ul>
+        <li class="pro">朝南、高樓層，室內 38.2 坪，比前兩間多 6 坪</li>
+        <li class="pro">開價只比行情高約 3～5%，是社區裡開價最實在的</li>
+        <li class="pro">裝潢時空間配置最寬鬆（4 房＋書房或更大客廳）</li>
+        <li class="con">總價比 176 號 16 樓多約 270 萬，每月房貸多約 8,000 元</li>
+        <li class="con">屋主當年買得較貴，以 1,800 萬賣只賺約 300 萬，降價空間比 176 號 16 樓小</li>
+        <li class="con">屋主狀況、屋況還不清楚，要實際去看</li>
+      </ul>
+      <div class="comps"><strong>同格局成交：</strong>196 號 6 樓 1,800 萬（2026/08）、9 樓 1,728 萬（2024/12）；226 號 5 樓 1,825 萬（2026/05）；240 號 18 樓 1,900 萬（2026/08）。</div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="rank">4</span>236 號 18 樓 <span class="tag n" style="margin-left:8px">朝北</span></h3>
+      <div class="owner"><strong>屋主購入：</strong>2016 年 12 月向建商購入，1,190 萬（含車位），持有約 10 年</div>
+      <ul>
+        <li class="pro">室內 37.6 坪，每坪室內價和貓咪並列最便宜</li>
+        <li class="pro">高樓層（18／22）</li>
+        <li class="pro">屋主以 1,650 萬賣仍賺約 460 萬，降價空間大</li>
+        <li class="con">朝北，缺點同貓咪</li>
+        <li class="con">開價比行情高約 10～12%，要砍比較多</li>
+        <li class="con">屋主狀況、屋況還不清楚，要實際去看</li>
+      </ul>
+      <div class="comps"><strong>同棟同朝向成交：</strong>19 樓 1,680 萬（2026/06）、7 樓 1,720 萬（2025/06）。同格局 248 號 13 樓 1,710 萬（2026/06）。</div>
+    </div>
+  </div>
+</section>
+
+<section id="offer">
+  <h2>出價策略</h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>物件</th><th class="num">第一次出價</th><th class="num">目標成交</th><th class="num">最高（超過就放手）</th><th>議價重點</th></tr></thead>
+        <tbody>
+          <tr><td><span class="name"><span class="rank">1</span>176 號 16 樓</span></td><td data-label="第一次出價" class="num">1,470 萬</td><td data-label="目標成交" class="num key">1,520～1,550 萬</td><td data-label="最高" class="num">1,580 萬</td><td data-label="議價重點" class="wide">屋主 1,088 萬買進仍大賺；菸味處理成本；同棟 13 樓 1,485 萬</td></tr>
+          <tr><td><span class="name"><span class="rank">2</span>貓咪（130 號 7 樓）</span></td><td data-label="第一次出價" class="num">1,380 萬</td><td data-label="目標成交" class="num key">1,420～1,440 萬</td><td data-label="最高" class="num">1,450 萬</td><td data-label="議價重點" class="wide">比同棟 10 樓（1,460 萬）低 3 層、朝北、有房客、要補隔間</td></tr>
+          <tr><td><span class="name"><span class="rank">3</span>196 號 16 樓</span></td><td data-label="第一次出價" class="num">1,750 萬</td><td data-label="目標成交" class="num key">1,780～1,820 萬</td><td data-label="最高" class="num">1,850 萬</td><td data-label="議價重點" class="wide">同棟 6 樓 1,800 萬；開價已接近行情，砍幅不會大</td></tr>
+          <tr><td><span class="name"><span class="rank">4</span>236 號 18 樓</span></td><td data-label="第一次出價" class="num">1,620 萬</td><td data-label="目標成交" class="num key">1,650～1,680 萬</td><td data-label="最高" class="num">1,700 萬</td><td data-label="議價重點" class="wide">同棟 19 樓才 1,680 萬（2026/06）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="list">
+      <li><strong>出價順序：</strong>先對第 1 名 176 號 16 樓出價；同時對第 2 名貓咪（130 號 7 樓）出價，讓兩邊屋主都知道買方還有別的選擇。176 號 16 樓談不到 1,580 萬以內，就把重心轉到貓咪。</li>
+      <li>簽<strong>要約書</strong>出價，不付斡旋金；附上同棟成交表給房仲看。</li>
+      <li>出價前先請 2～3 家銀行估價、問成數和利率；銀行估價低，就是砍價的理由。</li>
+      <li>有房客的貓咪（130 號 7 樓），合約寫明「賣方交屋前終止租約、空屋點交」，並約定違約金。</li>
+      <li>年底到過年前，屋主比較想成交。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="loan">
+  <h2>每月房貸試算</h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>物件（以目標成交中間值）</th><th class="num">成交價</th><th class="num">自備款 2 成</th><th class="num">貸款 8 成</th><th class="num">月付（2.2%，30 年）</th><th class="num">月付（2.5%，30 年）</th></tr></thead>
+        <tbody>
+          <tr><td><span class="name"><span class="rank">1</span>176 號 16 樓</span></td><td data-label="成交價" class="num">1,535 萬</td><td data-label="自備款 2 成" class="num">307 萬</td><td data-label="貸款 8 成" class="num">1,228 萬</td><td data-label="月付 2.2%" class="num key">約 46,600 元</td><td data-label="月付 2.5%" class="num">約 48,500 元</td></tr>
+          <tr><td><span class="name"><span class="rank">2</span>貓咪（130 號 7 樓）</span></td><td data-label="成交價" class="num">1,430 萬</td><td data-label="自備款 2 成" class="num">286 萬</td><td data-label="貸款 8 成" class="num">1,144 萬</td><td data-label="月付 2.2%" class="num key">約 43,400 元</td><td data-label="月付 2.5%" class="num">約 45,200 元</td></tr>
+          <tr><td><span class="name"><span class="rank">3</span>196 號 16 樓</span></td><td data-label="成交價" class="num">1,800 萬</td><td data-label="自備款 2 成" class="num">360 萬</td><td data-label="貸款 8 成" class="num">1,440 萬</td><td data-label="月付 2.2%" class="num key">約 54,700 元</td><td data-label="月付 2.5%" class="num">約 56,900 元</td></tr>
+          <tr><td><span class="name"><span class="rank">4</span>236 號 18 樓</span></td><td data-label="成交價" class="num">1,665 萬</td><td data-label="自備款 2 成" class="num">333 萬</td><td data-label="貸款 8 成" class="num">1,332 萬</td><td data-label="月付 2.2%" class="num key">約 50,600 元</td><td data-label="月付 2.5%" class="num">約 52,600 元</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">本息平均攤還。未含管理費、裝潢費、契稅、代書費和仲介費（買方仲介費通常 1～2%）。央行 2026/12/17 開理監事會，可能升息，請用 2.5% 那欄確認付得起。</p>
+  </div>
+</section>
+
+<section id="market">
+  <h2>市場背景與風險</h2>
+  <div class="panel">
+    <div class="note">55 坪 4 房（含車位）每年成交中位數</div>
+    <div class="bars" role="img" aria-label="55 坪 4 房成交中位數：2022 年 1,320 萬、2023 年 1,368 萬、2024 年 1,485 萬、2025 年 1,650 萬、2026 年 1,488 萬">
+      <div class="bar"><b>1,320</b><i style="height:80%"></i><span>2022</span></div>
+      <div class="bar"><b>1,368</b><i style="height:83%"></i><span>2023</span></div>
+      <div class="bar"><b>1,485</b><i style="height:90%"></i><span>2024</span></div>
+      <div class="bar peak"><b>1,650</b><i style="height:100%"></i><span>2025</span></div>
+      <div class="bar"><b>1,488</b><i style="height:90%"></i><span>2026</span></div>
+    </div>
+    <p class="note" style="margin-top:0">單位：萬元。2024 年後每年僅約 3 筆，2026 年 3 筆皆為中低樓層，跌幅有一部分是樓層差異。</p>
+    <ul class="list">
+      <li><strong>市場冷：</strong>2026 年前 10 個月全國買賣約 21.6 萬棟，扣掉建商交屋後成屋交易約 15.7 萬棟，是近十年低點，買方較有議價空間。</li>
+      <li><strong>新青安寬限期：</strong>2023 年 8 月上路，第一批 3 年寬限期從 2026 年第四季起陸續到期，月付約跳 2.5 倍；壓力集中在 2026 年底到 2027 年。多半表現為待售變多、賣得變慢，而不是大量賤賣。</li>
+      <li><strong>2027 年展望：</strong>多數業者預估上半年盤整止跌；若央行放寬信用管制，買氣回來，議價空間會變小。</li>
+      <li><strong>這種格局很少：</strong>55 坪 4 房每年只成交約 3 筆，目前在賣的只有 176 號 16 樓和貓咪（130 號 7 樓）。</li>
+      <li><strong>開價普遍偏高：</strong>社區待售物件開價大多比成交高 10～40%。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="todo">
+  <h2>看房前待確認</h2>
+  <div class="panel">
+    <ul class="list" style="margin-top:0">
+      <li>四間都申請建物登記第二類謄本：確認屋主取得日期、登記原因、抵押設定金額。</li>
+      <li>請房仲提供不動產說明書（含建物測量成果圖，可看指北針確認座向）和社區配置圖。</li>
+      <li>貓咪（130 號 7 樓）：房客租約到期日、押金；車位類型（標示「其他」，確認平面或機械）。</li>
+      <li>196 號、236 號：屋況、車位類型。</li>
+      <li>四間的管理費、管委會財務、外牆和公設維護狀況。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>資料來源與推估方式</h2>
+  <div class="panel">
+    <ul class="list" style="margin-top:0">
+      <li>成交資料：<a href="https://lvr.land.moi.gov.tw/">內政部不動產交易實價查詢服務網</a>，四季之旅 2012/01～2026/11 成交（2026-12-11 下載）。以社區名稱篩選，未填社區名稱的成交可能遺漏。</li>
+      <li>待售物件：<a href="https://www.leju.com.tw/community/L34e101294add0e">樂居「台北灣5四季之旅」</a>，2026-12-11 上架中的 17 筆。</li>
+      <li>市場新聞：<a href="https://money.udn.com/money/story/5621/9934036">經濟日報：股市做多、房市緊縮 房仲全聯會轟</a>。</li>
+      <li><strong>座向推估：</strong>每個門牌每層只有一戶，同一號整棟座向相同；用待售物件標示的座向對回門牌。網站座向有時以大門為準，看房時請用手機指南針確認。</li>
+      <li><strong>合理價格：</strong>以同門牌（同座向）近期成交為主、同格局其他門牌為輔，再依樓層和 2025→2026 行情變化調整。是估計值，不是保證。</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>資料日期 2026-12-11・價格為估計值，僅供家人討論參考</footer>
+
+</body>
+</html>
