@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>176 號 16 樓裝潢規劃</title>
+<style>
+  :root{
+    --ink:#1c2430; --muted:#667085; --line:#e4e7ec; --bg:#f4f6f8; --card:#ffffff;
+    --brand:#0f766e; --brand-soft:#e6f4f2; --brand-ink:#0b4f4a;
+    --south:#b45309; --south-soft:#fff4e5; --north:#1d4ed8; --north-soft:#e8efff;
+    --pro:#15803d; --con:#b42318; --radius:14px;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Hero */
+  header.hero{background:linear-gradient(135deg,#0b4f4a 0%,#0f766e 55%,#14958a 100%);color:#fff;padding:44px 0 72px}
+  .hero .eyebrow{font-size:.85rem;letter-spacing:.08em;opacity:.85}
+  .hero h1{margin:6px 0 10px;font-size:clamp(1.6rem,4.2vw,2.4rem);line-height:1.3}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.82rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)}
+
+  /* Nav */
+  nav.toc{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+  nav.toc .wrap::-webkit-scrollbar{display:none}
+  nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.9rem;padding:6px 12px;border-radius:999px}
+  nav.toc a:hover{background:var(--brand-soft);color:var(--brand-ink)}
+
+  main{margin-top:-48px;padding-bottom:64px}
+  section{margin-top:28px}
+  h2{font-size:1.3rem;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--brand)}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+
+  /* Lead */
+  .lead{font-size:1.05rem}
+  .lead strong{color:var(--brand-ink)}
+
+  /* Rank cards */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+  .home{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;position:relative;border-top:4px solid var(--line);display:flex;flex-direction:column}
+  .home.top{border-top-color:var(--brand)}
+  .home .r{font-size:.8rem;color:var(--muted)}
+  .home h3{margin:2px 0 8px;font-size:1.12rem}
+  .home .price{font-size:1.45rem;font-weight:800;color:var(--brand-ink);line-height:1.2}
+  .home .price small{font-size:.8rem;font-weight:500;color:var(--muted);display:block}
+  .home dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.88rem}
+  .home dt{color:var(--muted)} .home dd{margin:0;text-align:right}
+  .best{position:absolute;top:14px;right:14px;background:var(--brand);color:#fff;font-size:.75rem;padding:2px 10px;border-radius:999px}
+
+  .tag{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .tag.s{background:var(--south-soft);color:var(--south)}
+  .tag.n{background:var(--north-soft);color:var(--north)}
+  .tag.o{background:#f0ebff;color:#6d28d9}
+  .rank{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.8rem;margin-right:8px;flex:0 0 auto}
+  .note{color:var(--muted);font-size:.85rem}
+
+  /* Tables */
+  .table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+  th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{background:#f8fafb;color:var(--muted);font-weight:600;font-size:.82rem;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcfc}
+  .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.key{font-weight:700;color:var(--brand-ink)}
+  .name{display:flex;align-items:flex-start}
+
+  /* Pros / cons */
+  .pc{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+  .pc .panel h3{margin:0 0 4px;display:flex;align-items:center;font-size:1.08rem}
+  .owner{margin:8px 0 10px;padding:8px 12px;background:#f8fafb;border-radius:8px;font-size:.9rem}
+  .pc ul{list-style:none;margin:0;padding:0}
+  .pc li{position:relative;padding:4px 0 4px 26px;font-size:.94rem}
+  .pc li::before{position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff}
+  .pc li.pro::before{content:"✓";background:var(--pro)}
+  .pc li.con::before{content:"✕";background:var(--con)}
+  .comps{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.88rem;color:#344054}
+
+  ul.list{margin:14px 0 0;padding-left:20px} ul.list li{margin:4px 0}
+  .bars{display:flex;align-items:flex-end;gap:12px;height:170px;margin:12px 0 4px;padding:0 4px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar i{display:block;width:100%;max-width:64px;border-radius:6px 6px 0 0;background:#9fd3cd}
+  .bar.peak i{background:var(--brand)}
+  .bar b{font-size:.85rem;margin-bottom:4px}
+  .bar span{font-size:.8rem;color:var(--muted);margin-top:4px}
+
+  footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 0 40px}
+
+  /* Tablet */
+  @media (max-width:960px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  /* Phone: tables become stacked cards */
+  @media (max-width:680px){
+    .wrap{padding:0 14px}
+    header.hero{padding:32px 0 64px}
+    .panel{padding:16px}
+    .grid,.pc{grid-template-columns:1fr}
+    .table-wrap{border:none;overflow:visible}
+    table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+    table.stack thead{display:none}
+    table.stack{background:transparent}
+    table.stack tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:6px 4px;box-shadow:var(--shadow)}
+    table.stack td{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:8px 12px;text-align:right}
+    table.stack td:last-child{border-bottom:none}
+    table.stack td::before{content:attr(data-label);color:var(--muted);font-size:.82rem;text-align:left;flex:0 0 auto}
+    table.stack td:first-child{font-size:1.02rem;font-weight:700;justify-content:flex-start;text-align:left}
+    table.stack td:first-child::before{display:none}
+    table.stack td.wide{flex-direction:column;text-align:left;gap:2px}
+    .bars{height:140px;gap:6px}
+  }
+  @media print{
+    body{background:#fff} nav.toc{display:none}
+    header.hero{background:#fff;color:var(--ink);padding:0 0 12px}
+    .chip{border-color:var(--line);background:#f4f6f8}
+    main{margin-top:0} .panel,.home{box-shadow:none;border:1px solid var(--line)}
+    section{break-inside:avoid}
+  }
+  .home .list{margin:10px 0 0;padding-left:18px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">台北灣五期・四季之旅｜176 號 16 樓</div>
+    <h1>裝潢規劃：跟統包、設計師談之前</h1>
+    <div class="meta">
+      <span class="chip">整理日期 2026-12-21</span>
+      <span class="chip">局部翻新：廚房重做，地板、浴室、管線保留</span><span class="chip">裝潢約 105～120 萬</span><span class="chip">以住 20 年以上規劃</span>
+      <span class="chip">主建物 28.27 坪</span>
+      <span class="chip">朝南・16／17 樓</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="index.html">← 回購屋比較</a><a href="#house">房屋條件</a><a href="#layout">格局配置</a><a href="#budget">預算</a><a href="#future">20 年維修</a><a href="#brands">細項和品牌</a><a href="#kitchen">廚房</a><a href="#electric">電線</a><a href="#water">水管</a><a href="#photos">拍照紀錄</a><a href="#checklist">監工驗收</a><a href="#items">全室翻修參考</a>
+  <a href="#needs">需求清單</a><a href="#ask">要問的問題</a><a href="#contract">合約付款</a><a href="#timeline">時程</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="summary">
+  <div class="panel lead">
+    <strong>重點：</strong>以<strong>住 20 年以上</strong>來規劃。10 年屋的管線和格局不動，地板、浴室、窗戶保留，只做：<strong>菸味處理＋乳膠漆、廚房整套更新（石英石、檯面加高、洗碗機）、全戶淨水、三菱暖風機 2 台、三菱電機冷氣 4 台、換熱水器、全室大清潔</strong>。<strong>次臥和玄關做系統櫃</strong>（次臥 2 等第二個小孩再做），其他用 IKEA 活動櫃。預估<strong>裝潢約 105～120 萬</strong>（範圍約 79～144 萬），建議準備 <strong>120～125 萬</strong>含預備金。家具（含 IKEA 櫃子）、家電、窗簾另外約 30～80 萬。以 1,535 萬成交、貸款 8 成估算，手上大約要準備 <strong>480～570 萬</strong>現金。
+    <p class="note" style="margin:10px 0 0">金額是 2025～2026 年北部的大致行情，只用來抓預算和比較報價，實際以現場丈量後的報價為準。</p>
+  </div>
+</section>
+
+<section id="house">
+  <h2>房屋條件（給設計師的基本資料）</h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="stack">
+        <tbody>
+          <tr><td>主建物</td><td data-label="內容" class="wide">28.27 坪（真正的室內空間）</td></tr>
+          <tr><td>附屬建物</td><td data-label="內容" class="wide">約 3.8 坪（陽台等，可能含雨遮；以謄本為準）</td></tr>
+          <tr><td>格局</td><td data-label="內容" class="wide">3 房＋1（+1 開放、沒有門，和客廳相連），2 衛；廚房開放式；格局不變動。房間尺寸見下方「格局和房間配置」</td></tr>
+          <tr><td>主臥浴室</td><td data-label="內容" class="wide">轉角大窗、嵌入式橢圓浴缸（偏小）、獨立玻璃淋浴間、天花板有檢修孔和抽風機。兩間浴室這次都不動，只換暖風機</td></tr>
+          <tr><td>樓層／座向</td><td data-label="內容" class="wide">16／17 樓，朝南；不是頂樓，但高樓層風壓大</td></tr>
+          <tr><td>屋齡</td><td data-label="內容" class="wide">約 10 年（2016 年左右完工）。管線不全換，只換廚房那一段；熱水器已用約 10 年，這次換新</td></tr>
+          <tr><td>車位</td><td data-label="內容" class="wide">坡道平面車位 8.83 坪</td></tr>
+          <tr><td>屋況</td><td data-label="內容" class="wide">屋主在屋內抽菸，牆面、天花板、冷氣、櫃子都可能有菸味和菸漬</td></tr>
+          <tr><td>環境</td><td data-label="內容" class="wide">淡水濕度高，冬天東北季風強；社區原本就是氣密窗</td></tr>
+          <tr><td>特殊需求</td><td data-label="內容" class="wide">鋼琴：一個小孩時放次臥 2，兩個小孩時放客廳右側（可接耳機的鋼琴）；次臥都放雙人床；+1 放電腦桌或小孩書桌；冷氣＋落地式除濕機控制濕度</td></tr>
+          <tr><td>家庭</td><td data-label="內容" class="wide">自住，打算住 20 年以上；未來可能有小孩；平常騎機車</td></tr>
+          <tr><td>收納</td><td data-label="內容" class="wide"><strong>次臥 1、次臥 2、玄關做系統櫃</strong>（次臥 2 等第二個小孩再做）；主臥、客廳、+1 用 IKEA 活動櫃；裝潢前先量好櫃子位置</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="layout">
+  <h2>格局和房間配置</h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>空間</th><th class="num">大小</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>主臥</td><td data-label="大小" class="num">3.6 坪</td><td data-label="說明" class="wide">放得下 200 公分長的加長床（你 190 公分）和衣櫃；主臥浴室在上方</td></tr>
+          <tr><td>次臥 1</td><td data-label="大小" class="num">2.36 坪</td><td data-label="說明" class="wide">寬 2.15 公尺，有一角少一塊；由坪數推算長邊約 3.4～3.6 公尺，<strong>比次臥 2 大</strong>，看屋時量實際長度。不靠浴室</td></tr>
+          <tr><td>次臥 2</td><td data-label="大小" class="num">1.88 坪</td><td data-label="說明" class="wide">2.15 × 2.9 公尺，<strong>右上角縮進去一塊</strong>，是通往次臥 1、次臥 2 和公共衛浴三扇門的小走道；一面牆和公共衛浴共用，看屋時看那面牆有沒有壁癌或水痕</td></tr>
+          <tr><td>廚房</td><td data-label="大小" class="num">1.7 坪</td><td data-label="說明" class="wide">一字型、<strong>開放式</strong>，和餐廳中間沒有牆</td></tr>
+          <tr><td>客廳＋餐廳</td><td data-label="大小" class="num">約 8 坪</td><td data-label="說明" class="wide">不含玄關</td></tr>
+          <tr><td>+1</td><td data-label="大小" class="num">2.94 坪</td><td data-label="說明" class="wide"><strong>開放式、沒有門</strong>，和客廳是同一個空間；大面積窗戶</td></tr>
+          <tr><td>主衛浴、公共衛浴</td><td data-label="大小" class="num">約 2～2.5／1～1.2 坪</td><td data-label="說明" class="wide">粗估。公共衛浴在房子中間，<strong>應該沒有窗</strong></td></tr>
+          <tr><td>合計</td><td data-label="大小" class="num key">約 27.5～29.5 坪</td><td data-label="說明" class="wide">加上玄關、走道、牆壁和柱子，和主建物 28.27 坪大致對得上。主建物算到牆中心，<strong>實際可用約 25 坪</strong>；你量的「客廳 8 坪」應該已含餐廳</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="pc" style="margin-top:16px">
+    <div class="panel">
+      <h3>一個小孩：兩台電腦＋鋼琴＋小孩書桌</h3>
+      <svg viewBox="25 25 850 1010" role="img" aria-label="一個小孩的配置" style="width:100%;height:auto;display:block;max-width:560px;margin:8px auto 0">
+<style>.rl{font-size:22px;font-weight:700;fill:#1c2430;text-anchor:middle;dominant-baseline:middle}.rs{font-size:15px;fill:#475467;text-anchor:middle;dominant-baseline:middle}.fl{font-size:15px;fill:#1c2430;text-anchor:middle;dominant-baseline:middle}.sm{font-size:13px;fill:#475467;text-anchor:middle;dominant-baseline:middle}.ac{font-size:14px;font-weight:700;fill:#0369a1;text-anchor:middle;dominant-baseline:middle}</style>
+<defs>
+<pattern id="wooda" width="200" height="16" patternUnits="userSpaceOnUse"><rect width="200" height="16" fill="#f3e5cf"/><line x1="0" y1="15.5" x2="200" y2="15.5" stroke="#e6d2b3" stroke-width="1"/><line x1="70" y1="0" x2="70" y2="16" stroke="#e6d2b3" stroke-width="1"/></pattern>
+<pattern id="tilea" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#eef1f4"/><path d="M22 0V22H0" fill="none" stroke="#d9dee5" stroke-width="1"/></pattern>
+<pattern id="bala" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#e9ece8"/><path d="M18 0V18H0" fill="none" stroke="#d6dbd4" stroke-width="1"/></pattern>
+<filter id="sha" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="1.5" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<polygon points="255,40 465,40 465,285 205,285 205,95" fill="url(#tilea)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="465,40 715,40 715,290 465,290" fill="url(#wooda)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="715,200 860,200 860,290 715,290" fill="url(#bala)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="90,290 505,290 505,505 90,505" fill="url(#wooda)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="40,505 205,505 205,1000 130,1000 130,680 40,680" fill="url(#bala)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="505,290 860,290 860,1000 715,1000 715,800 580,800 580,885 510,885 510,505 505,505" fill="url(#wooda)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="205,505 510,505 510,645 205,645" fill="url(#tilea)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="205,645 510,645 510,830 205,830" fill="url(#wooda)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="205,830 510,830 510,885 580,885 580,1000 205,1000" fill="url(#wooda)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="580,800 715,800 715,1000 580,1000" fill="url(#tilea)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<line x1="512" y1="290" x2="710" y2="290" stroke="#f3e5cf" stroke-width="12"/>
+<line x1="512" y1="290" x2="710" y2="290" stroke="#b8a78c" stroke-width="1.5" stroke-dasharray="7 6"/>
+<line x1="508" y1="512" x2="508" y2="640" stroke="#eef1f4" stroke-width="12"/>
+<line x1="508" y1="512" x2="508" y2="640" stroke="#b8a78c" stroke-width="1.5" stroke-dasharray="7 6"/>
+<line x1="510" y1="40" x2="700" y2="40" stroke="#ffffff" stroke-width="10"/><line x1="510" y1="40" x2="700" y2="40" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="510" y1="40" x2="700" y2="40" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="215" y1="85" x2="250" y2="45" stroke="#ffffff" stroke-width="10"/><line x1="215" y1="85" x2="250" y2="45" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="215" y1="85" x2="250" y2="45" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="270" y1="40" x2="400" y2="40" stroke="#ffffff" stroke-width="10"/><line x1="270" y1="40" x2="400" y2="40" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="270" y1="40" x2="400" y2="40" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="90" y1="320" x2="90" y2="470" stroke="#ffffff" stroke-width="10"/><line x1="90" y1="320" x2="90" y2="470" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="90" y1="320" x2="90" y2="470" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="205" y1="675" x2="205" y2="805" stroke="#ffffff" stroke-width="10"/><line x1="205" y1="675" x2="205" y2="805" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="205" y1="675" x2="205" y2="805" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="205" y1="860" x2="205" y2="985" stroke="#ffffff" stroke-width="10"/><line x1="205" y1="860" x2="205" y2="985" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="205" y1="860" x2="205" y2="985" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="715" y1="55" x2="715" y2="185" stroke="#ffffff" stroke-width="10"/><line x1="715" y1="55" x2="715" y2="185" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="715" y1="55" x2="715" y2="185" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="505" y1="300" x2="505" y2="352" stroke="#f3e5cf" stroke-width="12"/><path d="M452,300 A52,52 0 0 0 505,352" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="505" y1="300" x2="452" y2="300" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="455" y1="285" x2="405" y2="285" stroke="#eef1f4" stroke-width="12"/><path d="M455,235 A50,50 0 0 0 405,285" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="455" y1="285" x2="455" y2="235" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="510" y1="825" x2="510" y2="772" stroke="#f3e5cf" stroke-width="12"/><path d="M457,825 A53,53 0 0 1 510,772" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="510" y1="825" x2="457" y2="825" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="574" y1="885" x2="522" y2="885" stroke="#f3e5cf" stroke-width="12"/><path d="M574,937 A52,52 0 0 1 522,885" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="574" y1="885" x2="574" y2="937" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="580" y1="812" x2="580" y2="862" stroke="#eef1f4" stroke-width="12"/><path d="M630,812 A50,50 0 0 1 580,862" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="580" y1="812" x2="630" y2="812" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="745" y1="1000" x2="815" y2="1000" stroke="#f3e5cf" stroke-width="12"/><path d="M745,930 A70,70 0 0 1 815,1000" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="745" y1="1000" x2="745" y2="930" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="205" y1="560" x2="205" y2="625" stroke="#eef1f4" stroke-width="12"/><rect x="200" y="560" width="4" height="36" fill="#8a94a6"/><rect x="206" y="590" width="4" height="36" fill="#8a94a6"/>
+<ellipse cx="300" cy="105" rx="58" ry="30" transform="rotate(-18 300 105)" fill="#ffffff" stroke="#8a94a6" stroke-width="2"/><ellipse cx="300" cy="105" rx="46" ry="20" transform="rotate(-18 300 105)" fill="#eaf4fb" stroke="#b6c0cf"/>
+<rect x="420" y="70" width="38" height="140" rx="3" fill="#d8d2c8" stroke="#8a94a6"/><ellipse cx="439" cy="105" rx="11" ry="15" fill="#fff" stroke="#8a94a6"/><ellipse cx="439" cy="175" rx="11" ry="15" fill="#fff" stroke="#8a94a6"/>
+<rect x="320" y="262" width="44" height="16" rx="4" fill="#fff" stroke="#8a94a6"/><ellipse cx="342" cy="244" rx="17" ry="21" fill="#fff" stroke="#8a94a6"/>
+<rect x="213" y="185" width="86" height="94" fill="#eaf4fb" fill-opacity=".6" stroke="#8fb8d0" stroke-width="2"/><circle cx="256" cy="232" r="6" fill="none" stroke="#8a94a6"/>
+<rect x="662" y="808" width="46" height="50" rx="4" fill="#d8d2c8" stroke="#8a94a6"/><ellipse cx="685" cy="833" rx="13" ry="16" fill="#fff" stroke="#8a94a6"/>
+<rect x="692" y="880" width="16" height="44" rx="4" fill="#fff" stroke="#8a94a6"/><ellipse cx="674" cy="902" rx="21" ry="17" fill="#fff" stroke="#8a94a6"/>
+<rect x="587" y="928" width="72" height="66" fill="#eaf4fb" fill-opacity=".6" stroke="#8fb8d0" stroke-width="2"/><circle cx="623" cy="961" r="6" fill="none" stroke="#8a94a6"/>
+<g filter="url(#sha)"><rect x="212" y="511" width="292" height="40" rx="2" fill="#d6d3cd" stroke="#8a94a6"/></g><rect x="250" y="517" width="58" height="28" rx="6" fill="#f8fafc" stroke="#8a94a6"/><rect x="318" y="514" width="52" height="34" rx="2" fill="#c9c4bb" stroke="#a39e94" stroke-dasharray="3 2"/><text x="344" y="531" class="sm">洗碗機</text><circle cx="430" cy="531" r="11" fill="none" stroke="#344054" stroke-width="2"/><circle cx="468" cy="531" r="11" fill="none" stroke="#344054" stroke-width="2"/>
+<g filter="url(#sha)"><rect x="398" y="595" width="50" height="44" rx="2" fill="#e7e2da" stroke="#8a94a6"/><rect x="452" y="595" width="52" height="44" rx="3" fill="#f8fafc" stroke="#8a94a6"/></g><text x="423" y="617" class="sm">高櫃</text><text x="478" y="617" class="sm">冰箱</text>
+<rect x="640" y="335" width="150" height="215" rx="4" fill="#e8ddcc" opacity=".8"/>
+<g filter="url(#sha)"><rect x="796" y="340" width="56" height="200" rx="10" fill="#c9b39a" stroke="#8a7560"/></g><rect x="796" y="352" width="18" height="176" rx="6" fill="#b59c80"/><rect x="808" y="360" width="38" height="52" rx="7" fill="#d7c4ad"/><rect x="808" y="416" width="38" height="52" rx="7" fill="#d7c4ad"/><rect x="808" y="472" width="38" height="52" rx="7" fill="#d7c4ad"/>
+<rect x="712" y="405" width="44" height="70" rx="6" fill="#d9c7ae" stroke="#8a7560"/>
+<rect x="513" y="372" width="10" height="110" rx="2" fill="#344054"/><text class="sm"><tspan x="538" y="418">電</tspan><tspan x="538" y="434">視</tspan></text>
+<g filter="url(#sha)"><rect x="98" y="355" width="175" height="140" rx="6" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5"/><rect x="98" y="355" width="8" height="140" rx="3" fill="#b9a68a"/><rect x="111" y="364" width="26" height="57" rx="6" fill="#eef2f7" stroke="#b6c0cf"/><rect x="111" y="429" width="26" height="57" rx="6" fill="#eef2f7" stroke="#b6c0cf"/><path d="M146,355 V495" stroke="#c9d3e3" stroke-width="1"/><rect x="146" y="356" width="126" height="138" rx="5" fill="#dde6f5"/><path d="M146,356 l14,138" stroke="#c4d0e6" stroke-width="2" fill="none"/></g>
+<g filter="url(#sha)"><rect x="452" y="362" width="46" height="136" rx="2" fill="#e7e2da" stroke="#8a94a6" stroke-width="1.5"/></g><path d="M452,362 L498,498 M498,362 L452,498" stroke="#b9b2a6" stroke-width="1"/><text class="fl" style="fill:#1c2430"><tspan x="475" y="421.5">衣</tspan><tspan x="475" y="438.5">櫃</tspan></text>
+<g filter="url(#sha)"><rect x="470" y="50" width="48" height="112" rx="3" fill="#f2c94c" stroke="#8a6d3b" stroke-width="1.2"/></g><rect x="524" y="92.0" width="26" height="28" rx="9" fill="#9aa4b2" stroke="#667085"/><text class="fl" style="fill:#1c2430"><tspan x="494" y="89">電</tspan><tspan x="494" y="106">腦</tspan><tspan x="494" y="123">桌</tspan></text>
+<g filter="url(#sha)"><rect x="470" y="170" width="48" height="112" rx="3" fill="#f2c94c" stroke="#8a6d3b" stroke-width="1.2"/></g><rect x="524" y="212.0" width="26" height="28" rx="9" fill="#9aa4b2" stroke="#667085"/><text class="fl" style="fill:#1c2430"><tspan x="494" y="209">電</tspan><tspan x="494" y="226">腦</tspan><tspan x="494" y="243">桌</tspan></text>
+<g filter="url(#sha)"><rect x="212" y="708" width="18" height="114" rx="2" fill="#cfe7e2" stroke="#0f766e" stroke-width="1.6"/></g><path d="M212,822L212,822M212,812L222,822M212,802L230,820M212,792L230,810M212,782L230,800M212,772L230,790M212,762L230,780M212,752L230,770M212,742L230,760M212,732L230,750M212,722L230,740M212,712L230,730M218,708L230,720M228,708L230,710" stroke="#9fd0c6" stroke-width="1" fill="none"/>
+<g filter="url(#sha)"><rect x="232" y="708" width="195" height="114" rx="6" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5"/><rect x="232" y="708" width="8" height="114" rx="3" fill="#b9a68a"/><rect x="245" y="717" width="26" height="44" rx="6" fill="#eef2f7" stroke="#b6c0cf"/><rect x="245" y="769" width="26" height="44" rx="6" fill="#eef2f7" stroke="#b6c0cf"/><path d="M280,708 V822" stroke="#c9d3e3" stroke-width="1"/><rect x="280" y="709" width="146" height="112" rx="5" fill="#dde6f5"/><path d="M280,709 l14,112" stroke="#c4d0e6" stroke-width="2" fill="none"/></g>
+<g filter="url(#sha)"><rect x="406" y="652" width="98" height="46" rx="2" fill="#cfe7e2" stroke="#0f766e" stroke-width="1.6"/></g><path d="M406,698L406,698M406,688L416,698M406,678L426,698M406,668L436,698M406,658L446,698M410,652L456,698M420,652L466,698M430,652L476,698M440,652L486,698M450,652L496,698M460,652L504,696M470,652L504,686M480,652L504,676M490,652L504,666M500,652L504,656" stroke="#9fd0c6" stroke-width="1" fill="none"/><text x="455.0" y="675.0" class="fl" style="fill:#0b4f4a">系統櫃</text>
+<g filter="url(#sha)"><rect x="818" y="878" width="38" height="112" rx="2" fill="#cfe7e2" stroke="#0f766e" stroke-width="1.6"/></g><path d="M818,990L818,990M818,980L828,990M818,970L838,990M818,960L848,990M818,950L856,988M818,940L856,978M818,930L856,968M818,920L856,958M818,910L856,948M818,900L856,938M818,890L856,928M818,880L856,918M826,878L856,908M836,878L856,898M846,878L856,888" stroke="#9fd0c6" stroke-width="1" fill="none"/><text class="fl" style="fill:#0b4f4a"><tspan x="837" y="917">玄</tspan><tspan x="837" y="934">關</tspan><tspan x="837" y="951">櫃</tspan></text>
+<g filter="url(#sha)"><rect x="240" y="652" width="104" height="42" rx="3" fill="#e9c98f" stroke="#8a6d3b" stroke-width="1.2"/></g><rect x="350" y="659.0" width="26" height="28" rx="9" fill="#9aa4b2" stroke="#667085"/><text x="292.0" y="673.0" class="fl">書桌</text>
+<g filter="url(#sha)"><rect x="222" y="838" width="160" height="40" rx="3" fill="#1f2430"/></g><rect x="228" y="869" width="148" height="7" fill="#fff"/><line x1="240.3" y1="869" x2="240.3" y2="876" stroke="#1f2430" stroke-width="1"/><line x1="252.7" y1="869" x2="252.7" y2="876" stroke="#1f2430" stroke-width="1"/><line x1="265.0" y1="869" x2="265.0" y2="876" stroke="#1f2430" stroke-width="1"/><line x1="277.3" y1="869" x2="277.3" y2="876" stroke="#1f2430" stroke-width="1"/><line x1="289.7" y1="869" x2="289.7" y2="876" stroke="#1f2430" stroke-width="1"/><line x1="302.0" y1="869" x2="302.0" y2="876" stroke="#1f2430" stroke-width="1"/><line x1="314.3" y1="869" x2="314.3" y2="876" stroke="#1f2430" stroke-width="1"/><line x1="326.7" y1="869" x2="326.7" y2="876" stroke="#1f2430" stroke-width="1"/><line x1="339.0" y1="869" x2="339.0" y2="876" stroke="#1f2430" stroke-width="1"/><line x1="351.3" y1="869" x2="351.3" y2="876" stroke="#1f2430" stroke-width="1"/><line x1="363.7" y1="869" x2="363.7" y2="876" stroke="#1f2430" stroke-width="1"/><rect x="274.0" y="886" width="56" height="18" rx="4" fill="#3b3f4a"/><text x="302.0" y="854.0" class="fl" style="fill:#ffffff">鋼琴</text>
+<rect x="400" y="844" width="26" height="26" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/><circle cx="413" cy="857" r="6" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="413" y="882" class="sm">除濕機</text>
+<rect x="677" y="625" width="26" height="26" rx="8" fill="#c9b39a" stroke="#8a7560"/><rect x="677" y="729" width="26" height="26" rx="8" fill="#c9b39a" stroke="#8a7560"/><rect x="625" y="677" width="26" height="26" rx="8" fill="#c9b39a" stroke="#8a7560"/><rect x="729" y="677" width="26" height="26" rx="8" fill="#c9b39a" stroke="#8a7560"/><g filter="url(#sha)"><circle cx="690" cy="690" r="38" fill="#e2cfb3" stroke="#8a7560" stroke-width="1.5"/></g><text x="690" y="690" class="sm">餐桌</text>
+<rect x="95" y="380" width="10" height="60" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><text x="116" y="368" class="ac">2.5kW</text>
+<rect x="212" y="652" width="10" height="45" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><text x="236" y="702" class="ac">2.2kW</text>
+<rect x="440" y="984" width="55" height="10" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><text x="467" y="970" class="ac">2.2kW</text>
+<rect x="846" y="412" width="10" height="52" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><text x="812" y="400" class="ac">8.0kW</text>
+<rect x="702" y="200" width="10" height="50" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 3"/><text x="672" y="225" class="ac">預留</text>
+<text x="780" y="1022" class="sm">大門（約）</text>
+<rect x="292" y="420" width="77" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="330" y="437" class="rl">主臥</text><text x="330" y="458" class="rs">3.6 坪</text>
+<rect x="527" y="130" width="166" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="610" y="147" class="rl">+1 電腦區</text><text x="610" y="168" class="rs">2.94 坪・開放</text>
+<rect x="262" y="568" width="77" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="300" y="585" class="rl">廚房</text><text x="300" y="606" class="rs">1.7 坪</text>
+<rect x="225" y="748" width="190" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="320" y="765" class="rl">次臥1 小孩房</text><text x="320" y="786" class="rs">2.36 坪</text>
+<rect x="235" y="920" width="190" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="330" y="937" class="rl">次臥2 鋼琴室</text><text x="330" y="958" class="rs">1.88 坪</text>
+<rect x="629" y="570" width="142" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="700" y="587" class="rl">客廳＋餐廳</text><text x="700" y="608" class="rs">約 8 坪</text>
+<rect x="293" y="140" width="94" height="32" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="340" y="157" class="rl">主衛浴</text>
+</svg>
+      <ul class="list">
+        <li><strong>次臥 1 當小孩房</strong>：比較大，雙人床靠長邊、衣櫃、書桌都放得下，可以住到長大</li>
+        <li><strong>次臥 2 當鋼琴室</strong>：鋼琴靠和次臥 1 共用的長牆，<strong>不靠浴室那面</strong>（會潮，看屋時看有沒有壁癌）；旁邊放除濕機。練琴聲音會傳到隔壁小孩房，晚上戴耳機彈</li>
+        <li><strong>+1 放兩張電腦桌</strong>：電腦的熱氣散到客廳，由 8.0kW 冷氣一起處理；書桌和窗戶垂直，螢幕不反光</li>
+        <li><strong>客廳冷氣裝在沙發上方</strong>（右側牆沒有窗），往 +1 和餐廳方向吹；位置請師傅現場確認</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>兩個小孩：書桌集中在 +1，鋼琴放客廳</h3>
+      <svg viewBox="25 25 850 1010" role="img" aria-label="兩個小孩的配置" style="width:100%;height:auto;display:block;max-width:560px;margin:8px auto 0">
+<style>.rl{font-size:22px;font-weight:700;fill:#1c2430;text-anchor:middle;dominant-baseline:middle}.rs{font-size:15px;fill:#475467;text-anchor:middle;dominant-baseline:middle}.fl{font-size:15px;fill:#1c2430;text-anchor:middle;dominant-baseline:middle}.sm{font-size:13px;fill:#475467;text-anchor:middle;dominant-baseline:middle}.ac{font-size:14px;font-weight:700;fill:#0369a1;text-anchor:middle;dominant-baseline:middle}</style>
+<defs>
+<pattern id="woodb" width="200" height="16" patternUnits="userSpaceOnUse"><rect width="200" height="16" fill="#f3e5cf"/><line x1="0" y1="15.5" x2="200" y2="15.5" stroke="#e6d2b3" stroke-width="1"/><line x1="70" y1="0" x2="70" y2="16" stroke="#e6d2b3" stroke-width="1"/></pattern>
+<pattern id="tileb" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#eef1f4"/><path d="M22 0V22H0" fill="none" stroke="#d9dee5" stroke-width="1"/></pattern>
+<pattern id="balb" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#e9ece8"/><path d="M18 0V18H0" fill="none" stroke="#d6dbd4" stroke-width="1"/></pattern>
+<filter id="shb" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="1.5" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<polygon points="255,40 465,40 465,285 205,285 205,95" fill="url(#tileb)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="465,40 715,40 715,290 465,290" fill="url(#woodb)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="715,200 860,200 860,290 715,290" fill="url(#balb)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="90,290 505,290 505,505 90,505" fill="url(#woodb)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="40,505 205,505 205,1000 130,1000 130,680 40,680" fill="url(#balb)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="505,290 860,290 860,1000 715,1000 715,800 580,800 580,885 510,885 510,505 505,505" fill="url(#woodb)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="205,505 510,505 510,645 205,645" fill="url(#tileb)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="205,645 510,645 510,830 205,830" fill="url(#woodb)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="205,830 510,830 510,885 580,885 580,1000 205,1000" fill="url(#woodb)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="580,800 715,800 715,1000 580,1000" fill="url(#tileb)" stroke="#2f3a4a" stroke-width="10" stroke-linejoin="miter"/>
+<line x1="512" y1="290" x2="710" y2="290" stroke="#f3e5cf" stroke-width="12"/>
+<line x1="512" y1="290" x2="710" y2="290" stroke="#b8a78c" stroke-width="1.5" stroke-dasharray="7 6"/>
+<line x1="508" y1="512" x2="508" y2="640" stroke="#eef1f4" stroke-width="12"/>
+<line x1="508" y1="512" x2="508" y2="640" stroke="#b8a78c" stroke-width="1.5" stroke-dasharray="7 6"/>
+<line x1="510" y1="40" x2="700" y2="40" stroke="#ffffff" stroke-width="10"/><line x1="510" y1="40" x2="700" y2="40" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="510" y1="40" x2="700" y2="40" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="215" y1="85" x2="250" y2="45" stroke="#ffffff" stroke-width="10"/><line x1="215" y1="85" x2="250" y2="45" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="215" y1="85" x2="250" y2="45" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="270" y1="40" x2="400" y2="40" stroke="#ffffff" stroke-width="10"/><line x1="270" y1="40" x2="400" y2="40" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="270" y1="40" x2="400" y2="40" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="90" y1="320" x2="90" y2="470" stroke="#ffffff" stroke-width="10"/><line x1="90" y1="320" x2="90" y2="470" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="90" y1="320" x2="90" y2="470" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="205" y1="675" x2="205" y2="805" stroke="#ffffff" stroke-width="10"/><line x1="205" y1="675" x2="205" y2="805" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="205" y1="675" x2="205" y2="805" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="205" y1="860" x2="205" y2="985" stroke="#ffffff" stroke-width="10"/><line x1="205" y1="860" x2="205" y2="985" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="205" y1="860" x2="205" y2="985" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="715" y1="55" x2="715" y2="185" stroke="#ffffff" stroke-width="10"/><line x1="715" y1="55" x2="715" y2="185" stroke="#7cc4e8" stroke-width="10" stroke-opacity=".35"/><line x1="715" y1="55" x2="715" y2="185" stroke="#4a90b8" stroke-width="1.5"/>
+<line x1="505" y1="300" x2="505" y2="352" stroke="#f3e5cf" stroke-width="12"/><path d="M452,300 A52,52 0 0 0 505,352" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="505" y1="300" x2="452" y2="300" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="455" y1="285" x2="405" y2="285" stroke="#eef1f4" stroke-width="12"/><path d="M455,235 A50,50 0 0 0 405,285" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="455" y1="285" x2="455" y2="235" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="510" y1="825" x2="510" y2="772" stroke="#f3e5cf" stroke-width="12"/><path d="M457,825 A53,53 0 0 1 510,772" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="510" y1="825" x2="457" y2="825" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="574" y1="885" x2="522" y2="885" stroke="#f3e5cf" stroke-width="12"/><path d="M574,937 A52,52 0 0 1 522,885" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="574" y1="885" x2="574" y2="937" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="580" y1="812" x2="580" y2="862" stroke="#eef1f4" stroke-width="12"/><path d="M630,812 A50,50 0 0 1 580,862" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="580" y1="812" x2="630" y2="812" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="745" y1="1000" x2="815" y2="1000" stroke="#f3e5cf" stroke-width="12"/><path d="M745,930 A70,70 0 0 1 815,1000" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="745" y1="1000" x2="745" y2="930" stroke="#2f3a4a" stroke-width="3"/>
+<line x1="205" y1="560" x2="205" y2="625" stroke="#eef1f4" stroke-width="12"/><rect x="200" y="560" width="4" height="36" fill="#8a94a6"/><rect x="206" y="590" width="4" height="36" fill="#8a94a6"/>
+<ellipse cx="300" cy="105" rx="58" ry="30" transform="rotate(-18 300 105)" fill="#ffffff" stroke="#8a94a6" stroke-width="2"/><ellipse cx="300" cy="105" rx="46" ry="20" transform="rotate(-18 300 105)" fill="#eaf4fb" stroke="#b6c0cf"/>
+<rect x="420" y="70" width="38" height="140" rx="3" fill="#d8d2c8" stroke="#8a94a6"/><ellipse cx="439" cy="105" rx="11" ry="15" fill="#fff" stroke="#8a94a6"/><ellipse cx="439" cy="175" rx="11" ry="15" fill="#fff" stroke="#8a94a6"/>
+<rect x="320" y="262" width="44" height="16" rx="4" fill="#fff" stroke="#8a94a6"/><ellipse cx="342" cy="244" rx="17" ry="21" fill="#fff" stroke="#8a94a6"/>
+<rect x="213" y="185" width="86" height="94" fill="#eaf4fb" fill-opacity=".6" stroke="#8fb8d0" stroke-width="2"/><circle cx="256" cy="232" r="6" fill="none" stroke="#8a94a6"/>
+<rect x="662" y="808" width="46" height="50" rx="4" fill="#d8d2c8" stroke="#8a94a6"/><ellipse cx="685" cy="833" rx="13" ry="16" fill="#fff" stroke="#8a94a6"/>
+<rect x="692" y="880" width="16" height="44" rx="4" fill="#fff" stroke="#8a94a6"/><ellipse cx="674" cy="902" rx="21" ry="17" fill="#fff" stroke="#8a94a6"/>
+<rect x="587" y="928" width="72" height="66" fill="#eaf4fb" fill-opacity=".6" stroke="#8fb8d0" stroke-width="2"/><circle cx="623" cy="961" r="6" fill="none" stroke="#8a94a6"/>
+<g filter="url(#shb)"><rect x="212" y="511" width="292" height="40" rx="2" fill="#d6d3cd" stroke="#8a94a6"/></g><rect x="250" y="517" width="58" height="28" rx="6" fill="#f8fafc" stroke="#8a94a6"/><rect x="318" y="514" width="52" height="34" rx="2" fill="#c9c4bb" stroke="#a39e94" stroke-dasharray="3 2"/><text x="344" y="531" class="sm">洗碗機</text><circle cx="430" cy="531" r="11" fill="none" stroke="#344054" stroke-width="2"/><circle cx="468" cy="531" r="11" fill="none" stroke="#344054" stroke-width="2"/>
+<g filter="url(#shb)"><rect x="398" y="595" width="50" height="44" rx="2" fill="#e7e2da" stroke="#8a94a6"/><rect x="452" y="595" width="52" height="44" rx="3" fill="#f8fafc" stroke="#8a94a6"/></g><text x="423" y="617" class="sm">高櫃</text><text x="478" y="617" class="sm">冰箱</text>
+<rect x="640" y="335" width="150" height="215" rx="4" fill="#e8ddcc" opacity=".8"/>
+<g filter="url(#shb)"><rect x="796" y="340" width="56" height="200" rx="10" fill="#c9b39a" stroke="#8a7560"/></g><rect x="796" y="352" width="18" height="176" rx="6" fill="#b59c80"/><rect x="808" y="360" width="38" height="52" rx="7" fill="#d7c4ad"/><rect x="808" y="416" width="38" height="52" rx="7" fill="#d7c4ad"/><rect x="808" y="472" width="38" height="52" rx="7" fill="#d7c4ad"/>
+<rect x="712" y="405" width="44" height="70" rx="6" fill="#d9c7ae" stroke="#8a7560"/>
+<rect x="513" y="372" width="10" height="110" rx="2" fill="#344054"/><text class="sm"><tspan x="538" y="418">電</tspan><tspan x="538" y="434">視</tspan></text>
+<g filter="url(#shb)"><rect x="98" y="355" width="175" height="140" rx="6" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5"/><rect x="98" y="355" width="8" height="140" rx="3" fill="#b9a68a"/><rect x="111" y="364" width="26" height="57" rx="6" fill="#eef2f7" stroke="#b6c0cf"/><rect x="111" y="429" width="26" height="57" rx="6" fill="#eef2f7" stroke="#b6c0cf"/><path d="M146,355 V495" stroke="#c9d3e3" stroke-width="1"/><rect x="146" y="356" width="126" height="138" rx="5" fill="#dde6f5"/><path d="M146,356 l14,138" stroke="#c4d0e6" stroke-width="2" fill="none"/></g>
+<g filter="url(#shb)"><rect x="452" y="362" width="46" height="136" rx="2" fill="#e7e2da" stroke="#8a94a6" stroke-width="1.5"/></g><path d="M452,362 L498,498 M498,362 L452,498" stroke="#b9b2a6" stroke-width="1"/><text class="fl" style="fill:#1c2430"><tspan x="475" y="421.5">衣</tspan><tspan x="475" y="438.5">櫃</tspan></text>
+<g filter="url(#shb)"><rect x="470" y="50" width="48" height="112" rx="3" fill="#e9c98f" stroke="#8a6d3b" stroke-width="1.2"/></g><rect x="524" y="92.0" width="26" height="28" rx="9" fill="#9aa4b2" stroke="#667085"/><text class="fl" style="fill:#1c2430"><tspan x="494" y="97.5">書</tspan><tspan x="494" y="114.5">桌</tspan></text>
+<g filter="url(#shb)"><rect x="470" y="170" width="48" height="112" rx="3" fill="#e9c98f" stroke="#8a6d3b" stroke-width="1.2"/></g><rect x="524" y="212.0" width="26" height="28" rx="9" fill="#9aa4b2" stroke="#667085"/><text class="fl" style="fill:#1c2430"><tspan x="494" y="217.5">書</tspan><tspan x="494" y="234.5">桌</tspan></text>
+<g filter="url(#shb)"><rect x="662" y="60" width="46" height="100" rx="3" fill="#f2c94c" stroke="#8a6d3b" stroke-width="1.2"/></g><rect x="630" y="96.0" width="26" height="28" rx="9" fill="#9aa4b2" stroke="#667085"/><text class="fl" style="fill:#1c2430"><tspan x="685" y="101.5">電</tspan><tspan x="685" y="118.5">腦</tspan></text>
+<g filter="url(#shb)"><rect x="662" y="165" width="46" height="100" rx="3" fill="#f2c94c" stroke="#8a6d3b" stroke-width="1.2"/></g><rect x="630" y="201.0" width="26" height="28" rx="9" fill="#9aa4b2" stroke="#667085"/><text class="fl" style="fill:#1c2430"><tspan x="685" y="206.5">電</tspan><tspan x="685" y="223.5">腦</tspan></text>
+<g filter="url(#shb)"><rect x="212" y="708" width="18" height="114" rx="2" fill="#cfe7e2" stroke="#0f766e" stroke-width="1.6"/></g><path d="M212,822L212,822M212,812L222,822M212,802L230,820M212,792L230,810M212,782L230,800M212,772L230,790M212,762L230,780M212,752L230,770M212,742L230,760M212,732L230,750M212,722L230,740M212,712L230,730M218,708L230,720M228,708L230,710" stroke="#9fd0c6" stroke-width="1" fill="none"/>
+<g filter="url(#shb)"><rect x="232" y="708" width="195" height="114" rx="6" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5"/><rect x="232" y="708" width="8" height="114" rx="3" fill="#b9a68a"/><rect x="245" y="717" width="26" height="44" rx="6" fill="#eef2f7" stroke="#b6c0cf"/><rect x="245" y="769" width="26" height="44" rx="6" fill="#eef2f7" stroke="#b6c0cf"/><path d="M280,708 V822" stroke="#c9d3e3" stroke-width="1"/><rect x="280" y="709" width="146" height="112" rx="5" fill="#dde6f5"/><path d="M280,709 l14,112" stroke="#c4d0e6" stroke-width="2" fill="none"/></g>
+<g filter="url(#shb)"><rect x="300" y="652" width="204" height="46" rx="2" fill="#cfe7e2" stroke="#0f766e" stroke-width="1.6"/></g><path d="M300,698L300,698M300,688L310,698M300,678L320,698M300,668L330,698M300,658L340,698M304,652L350,698M314,652L360,698M324,652L370,698M334,652L380,698M344,652L390,698M354,652L400,698M364,652L410,698M374,652L420,698M384,652L430,698M394,652L440,698M404,652L450,698M414,652L460,698M424,652L470,698M434,652L480,698M444,652L490,698M454,652L500,698M464,652L504,692M474,652L504,682M484,652L504,672M494,652L504,662" stroke="#9fd0c6" stroke-width="1" fill="none"/><text x="402.0" y="675.0" class="fl" style="fill:#0b4f4a">系統衣櫃（下段掀蓋）</text>
+<g filter="url(#shb)"><rect x="212" y="880" width="18" height="114" rx="2" fill="#cfe7e2" stroke="#0f766e" stroke-width="1.6"/></g><path d="M212,994L212,994M212,984L222,994M212,974L230,992M212,964L230,982M212,954L230,972M212,944L230,962M212,934L230,952M212,924L230,942M212,914L230,932M212,904L230,922M212,894L230,912M212,884L230,902M218,880L230,892M228,880L230,882" stroke="#9fd0c6" stroke-width="1" fill="none"/>
+<g filter="url(#shb)"><rect x="232" y="880" width="215" height="114" rx="6" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5"/><rect x="232" y="880" width="8" height="114" rx="3" fill="#b9a68a"/><rect x="245" y="889" width="26" height="44" rx="6" fill="#eef2f7" stroke="#b6c0cf"/><rect x="245" y="941" width="26" height="44" rx="6" fill="#eef2f7" stroke="#b6c0cf"/><path d="M280,880 V994" stroke="#c9d3e3" stroke-width="1"/><rect x="280" y="881" width="166" height="112" rx="5" fill="#dde6f5"/><path d="M280,881 l14,112" stroke="#c4d0e6" stroke-width="2" fill="none"/></g>
+<g filter="url(#shb)"><rect x="518" y="944" width="58" height="52" rx="2" fill="#cfe7e2" stroke="#0f766e" stroke-width="1.6"/></g><path d="M518,996L518,996M518,986L528,996M518,976L538,996M518,966L548,996M518,956L558,996M518,946L568,996M526,944L576,994M536,944L576,984M546,944L576,974M556,944L576,964M566,944L576,954" stroke="#9fd0c6" stroke-width="1" fill="none"/><text x="547.0" y="970.0" class="fl" style="fill:#0b4f4a">衣櫃</text>
+<g filter="url(#shb)"><rect x="818" y="878" width="38" height="112" rx="2" fill="#cfe7e2" stroke="#0f766e" stroke-width="1.6"/></g><path d="M818,990L818,990M818,980L828,990M818,970L838,990M818,960L848,990M818,950L856,988M818,940L856,978M818,930L856,968M818,920L856,958M818,910L856,948M818,900L856,938M818,890L856,928M818,880L856,918M826,878L856,908M836,878L856,898M846,878L856,888" stroke="#9fd0c6" stroke-width="1" fill="none"/><text class="fl" style="fill:#0b4f4a"><tspan x="837" y="917">玄</tspan><tspan x="837" y="934">關</tspan><tspan x="837" y="951">櫃</tspan></text>
+<g filter="url(#shb)"><rect x="814" y="615" width="38" height="150" rx="3" fill="#1f2430"/></g><rect x="806" y="621" width="7" height="138" fill="#fff"/><line x1="806" y1="632.5" x2="813" y2="632.5" stroke="#1f2430"/><line x1="806" y1="644.0" x2="813" y2="644.0" stroke="#1f2430"/><line x1="806" y1="655.5" x2="813" y2="655.5" stroke="#1f2430"/><line x1="806" y1="667.0" x2="813" y2="667.0" stroke="#1f2430"/><line x1="806" y1="678.5" x2="813" y2="678.5" stroke="#1f2430"/><line x1="806" y1="690.0" x2="813" y2="690.0" stroke="#1f2430"/><line x1="806" y1="701.5" x2="813" y2="701.5" stroke="#1f2430"/><line x1="806" y1="713.0" x2="813" y2="713.0" stroke="#1f2430"/><line x1="806" y1="724.5" x2="813" y2="724.5" stroke="#1f2430"/><line x1="806" y1="736.0" x2="813" y2="736.0" stroke="#1f2430"/><line x1="806" y1="747.5" x2="813" y2="747.5" stroke="#1f2430"/><rect x="778" y="660" width="18" height="60" rx="4" fill="#3b3f4a"/><text class="fl" style="fill:#ffffff"><tspan x="833" y="681.5">鋼</tspan><tspan x="833" y="698.5">琴</tspan></text>
+<rect x="822" y="785" width="26" height="26" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/><circle cx="835" cy="798" r="6" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="835" y="823" class="sm">除濕機</text>
+<rect x="647" y="625" width="26" height="26" rx="8" fill="#c9b39a" stroke="#8a7560"/><rect x="647" y="729" width="26" height="26" rx="8" fill="#c9b39a" stroke="#8a7560"/><rect x="595" y="677" width="26" height="26" rx="8" fill="#c9b39a" stroke="#8a7560"/><rect x="699" y="677" width="26" height="26" rx="8" fill="#c9b39a" stroke="#8a7560"/><g filter="url(#shb)"><circle cx="660" cy="690" r="38" fill="#e2cfb3" stroke="#8a7560" stroke-width="1.5"/></g><text x="660" y="690" class="sm">餐桌</text>
+<rect x="95" y="380" width="10" height="60" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><text x="116" y="368" class="ac">2.5kW</text>
+<rect x="212" y="652" width="10" height="45" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><text x="245" y="690" class="ac">2.2kW</text>
+<rect x="300" y="836" width="55" height="10" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><text x="327" y="862" class="ac">2.2kW</text>
+<rect x="846" y="412" width="10" height="52" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><text x="812" y="400" class="ac">8.0kW</text>
+<rect x="702" y="200" width="10" height="50" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 3"/><text x="672" y="270" class="ac">預留</text>
+<text x="780" y="1022" class="sm">大門（約）</text>
+<rect x="292" y="420" width="77" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="330" y="437" class="rl">主臥</text><text x="330" y="458" class="rs">3.6 坪</text>
+<rect x="502" y="80" width="166" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="585" y="97" class="rl">+1 讀書區</text><text x="585" y="118" class="rs">2.94 坪・開放</text>
+<rect x="262" y="568" width="77" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="300" y="585" class="rl">廚房</text><text x="300" y="606" class="rs">1.7 坪</text>
+<rect x="225" y="748" width="190" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="320" y="765" class="rl">次臥1 小孩房</text><text x="320" y="786" class="rs">2.36 坪</text>
+<rect x="235" y="920" width="190" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="330" y="937" class="rl">次臥2 小孩房</text><text x="330" y="958" class="rs">1.88 坪</text>
+<rect x="589" y="500" width="142" height="48" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="660" y="517" class="rl">客廳＋餐廳</text><text x="660" y="538" class="rs">約 8 坪</text>
+<rect x="293" y="140" width="94" height="32" rx="8" fill="#ffffff" fill-opacity=".82"/><text x="340" y="157" class="rl">主衛浴</text>
+</svg>
+      <ul class="list">
+        <li><strong>次臥 1、次臥 2 都當小孩房、放雙人床</strong>，床靠長邊；書桌都在 +1，房間只放床和衣櫃</li>
+        <li><strong>兩間次臥都做系統櫃</strong>（圖上綠色斜線）：下段是和床一樣高的掀蓋箱放棉被，上段拉門或開放吊掛；床旁留固定檯面當床頭櫃。玄關也做系統櫃</li>
+        <li><strong>次臥 2 比較擠</strong>：雙人床旁剩約 60 公分走道；床頭做 20～25 公分深的系統床頭櫃，衣櫃放床尾、避開開門範圍，<strong>寬度大約 1 公尺</strong>；不夠的話床頭上方加吊櫃</li>
+        <li><strong>+1 當讀書區</strong>：兩張小孩書桌靠一面牆，兩台電腦靠對面；中間約還有 1.5～2 公尺，但會比較擠。太擠就把一台電腦移到主臥</li>
+        <li><strong>鋼琴放客廳右側的牆</strong>，選<strong>可以接耳機的鋼琴</strong>，小孩寫功課、家人看電視時戴耳機彈，不會互相干擾</li>
+        <li>鋼琴靠客廳右側的牆、<strong>和餐桌平行</strong>；那面牆沒有窗，不用擔心日曬。客廳冷氣裝在<strong>沙發上方</strong>，不在鋼琴正上方；鋼琴離牆 5～10 公分，旁邊放落地式除濕機</li>
+        <li>先確認右側這面牆是不是<strong>和鄰居共用</strong>：是的話晚上戴耳機彈，鋼琴腳加防震墊</li>
+        <li>如果是<strong>靜音鋼琴</strong>（傳統鋼琴加靜音系統），還是木頭和琴弦，一樣怕潮濕，除濕機要顧好；<strong>電鋼琴</strong>比較不怕潮濕</li>
+      </ul>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted);margin-top:12px"><span><i style="display:inline-block;width:14px;height:8px;background:#38bdf8;border:1px solid #0369a1;border-radius:2px;margin-right:5px"></i>冷氣室內機</span><span><i style="display:inline-block;width:14px;height:8px;border:2px dashed #0284c7;border-radius:2px;margin-right:5px"></i>預留冷氣電源和管孔</span><span><i style="display:inline-block;width:16px;height:6px;background:#bfe3f4;border-top:1px solid #4a90b8;border-bottom:1px solid #4a90b8;margin-right:5px"></i>窗戶（大約位置）</span><span><i style="display:inline-block;width:16px;border-top:2px dashed #b8a78c;margin-right:5px;vertical-align:middle"></i>開放、沒有牆</span><span><i style="display:inline-block;width:14px;height:10px;background:repeating-linear-gradient(45deg,#cfe7e2 0 3px,#9fd0c6 3px 4px);border:1px solid #0f766e;margin-right:5px;vertical-align:middle"></i>系統櫃</span><span>虛線弧：門的開關方向</span></div>
+  <p class="note" style="margin:8px 0 0">依信義房屋的格局示意圖重畫，<strong>不按比例</strong>；門、窗戶、大門和家具位置都是照示意圖抓的，以現場為準。</p>
+  <div class="panel" style="margin-top:16px">
+    <h3 style="margin:0 0 8px">兩種配置都要在這次裝潢先預留的</h3>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>位置</th><th>要預留的</th></tr></thead>
+        <tbody>
+          <tr><td>+1</td><td data-label="預留" class="wide"><strong>電腦桌獨立一個迴路</strong>；桌面高度的插座 6～8 組；<strong>網路線 2～4 條</strong>；獨立一顆燈、自己一個開關；<strong>冷氣電源和管孔</strong>（約 0.3～0.5 萬），夏天太熱再補一台小的</td></tr>
+          <tr><td>次臥 1</td><td data-label="預留" class="wide">雙人床<strong>床頭兩側各一組插座</strong>、書桌旁一組；網路線一條；<strong>系統櫃床頭固定段的插座和 USB 位置，跟系統櫃廠商一起定</strong></td></tr>
+          <tr><td>次臥 2</td><td data-label="預留" class="wide">和次臥 1 共用的長牆旁留插座給<strong>鋼琴和除濕機</strong>（一個小孩時是鋼琴室）；雙人床床頭兩側各一組插座（以後做系統床頭櫃時用得到）；網路線一條</td></tr>
+          <tr><td>玄關</td><td data-label="預留" class="wide">玄關櫃旁一組插座（除濕、烘鞋機）；要做感應燈的話先拉線</td></tr>
+          <tr><td>客廳右側（兩個小孩時）</td><td data-label="預留" class="wide">以後放鋼琴的位置留<strong>一組插座</strong>（耳機式鋼琴要插電）和一組給除濕機；客廳冷氣裝在沙發上方那段牆</td></tr>
+          <tr><td>冷氣</td><td data-label="預留" class="wide">主臥 2.5kW、次臥 1 和 2 各 2.2kW、客廳 8.0kW（客廳＋餐廳＋開放廚房＋1，約 13 坪）。客廳室內機的位置要讓風吹得到 +1，請師傅現場看；加一台循環扇效果更好</td></tr>
+          <tr><td>燈具</td><td data-label="預留" class="wide">客廳、餐廳、+1 各自一顆燈、分開開關</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin:10px 0 0">只要這些先做好，以後不管鋼琴室、書房、小孩房怎麼換，都只要搬家具，不用動裝潢。</p>
+  </div>
+</section>
+
+<section id="budget">
+  <h2>預算三種版本</h2>
+  <div class="grid">
+    <div class="home">
+      <div class="r">精簡版</div>
+      <h3>冷氣先清洗不換</h3>
+      <div class="price">約 60～90 萬</div>
+      <ul class="list" style="font-size:.9rem">
+        <li>你的版本，但舊冷氣深度清洗先用</li>
+        <li>舊冷氣有菸味、用了約 10 年，幾年內還是要換</li>
+      </ul>
+    </div>
+    <div class="home top">
+      <span class="best">你的版本</span>
+      <div class="r">建議</div>
+      <h3>廚房更新，管線、浴室、地板保留</h3>
+      <div class="price">約 105～120 萬</div>
+      <ul class="list" style="font-size:.9rem">
+        <li>菸味處理、全室乳膠漆</li>
+        <li>廚房整套更新、全戶淨水、換熱水器</li>
+        <li>三菱電機冷氣 4 台、三菱暖風機 2 台</li>
+        <li>系統櫃：次臥 1、玄關</li>
+      </ul>
+    </div>
+    <div class="home">
+      <div class="r">加強版</div>
+      <h3>再加配電盤、換氣、天花板</h3>
+      <div class="price">約 125～155 萬</div>
+      <ul class="list" style="font-size:.9rem">
+        <li>你的版本全部</li>
+        <li>配電盤換新（師傅評估需要時）</li>
+        <li>全熱交換器、局部天花板</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>你的版本細項</th><th class="num">預估</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>三菱電機冷氣 4 台</strong></td><td data-label="預估" class="num">22～27 萬</td><td data-label="說明" class="wide">3 間房間＋客廳各 1 台。以「靜音大師」、變頻一對一、一級能效、含標準安裝估算：次臥 1、2（2.2kW）每台約 3.5～4 萬、主臥（2.5kW）約 4～4.5 萬；<strong>客廳 8.0kW</strong>（客廳＋餐廳＋開放廚房＋1，約 13 坪）約 10～12 萬；超長銅管、室外機架等加價 1～3 萬。改選「霧之峰」約 32～38 萬</td></tr>
+          <tr><td><strong>菸味處理＋全室乳膠漆</strong></td><td data-label="預估" class="num">12～22 萬</td><td data-label="說明" class="wide">清洗、打磨，<strong>先上封閉底漆</strong>，再上兩道防霉乳膠漆；排風管清洗</td></tr>
+          <tr><td><strong>廚具＋石英石檯面＋抽油煙機、爐具</strong></td><td data-label="預估" class="num">14～27 萬</td><td data-label="說明" class="wide">櫃體 8～15 萬（防潮板、<strong>水槽下用不鏽鋼桶身</strong>、下櫃多做抽屜、台製滑軌鉸鍊）；石英石檯面約 3 米 4～8 萬；櫻花或林內中階的斜背式抽油煙機＋檯面爐 2～4 萬（有洗碗機，不裝烘碗機）。含拆除舊廚具。<strong>檯面依身高加高</strong>，丈量時講清楚</td></tr>
+          <tr><td>洗碗機（嵌入式，含安裝）</td><td data-label="預估" class="num">2.5～4.5 萬</td><td data-label="說明" class="wide">櫻花、林內、Panasonic 等，不用進口高階款；60 公分寬、有烘乾，門板和櫥櫃一致</td></tr>
+          <tr><td>廚房水電、壁面</td><td data-label="預估" class="num">5～10 萬</td><td data-label="說明" class="wide">廚房那一段水管換 <strong>304 不鏽鋼</strong>；新增專用迴路（冰箱、微波爐／烤箱、電鍋、洗碗機）；<strong>就算用瓦斯爐也預留 IH 爐的 220V 迴路</strong>，以後換爐不用拆檯面；爐台後方牆面貼烤漆玻璃或磁磚</td></tr>
+          <tr><td><strong>換熱水器</strong></td><td data-label="預估" class="num">1.5～3 萬</td><td data-label="說明" class="wide">原本的已用約 10 年，到建議更換年限。選<strong>強制排氣型</strong>，裝在室外或通風的陽台</td></tr>
+          <tr><td>全戶淨水＋廚房生飲</td><td data-label="預估" class="num">4～12 萬</td><td data-label="說明" class="wide">全戶過濾約 3～9 萬含安裝；廚房生飲約 1～3 萬。選<strong>標準規格濾心</strong>（10 吋或 20 吋），品牌停產也買得到；每年濾心約 0.3～1 萬</td></tr>
+          <tr><td>三菱暖風機 2 台</td><td data-label="預估" class="num">4～6 萬</td><td data-label="說明" class="wide">換掉原本的抽風機，接原本的排風管；220V 的要拉專用電源；順便重打兩間浴室的防霉矽利康</td></tr>
+          <tr><td>水電小改＋網路線</td><td data-label="預估" class="num">3～8 萬</td><td data-label="說明" class="wide">暖風機電源、確認冷氣迴路；<strong>+1 電腦桌獨立迴路和插座</strong>、+1 預留冷氣電源和管孔、除濕機和書桌旁加插座；每個房間和 +1 拉 <strong>Cat6 網路線</strong>（見「格局和房間配置」）。<strong>配電盤要不要換，請設計師或水電師傅評估</strong></td></tr>
+          <tr><td>燈具</td><td data-label="預估" class="num">2～5 萬</td><td data-label="說明" class="wide">3 間房間、客廳、+1 都換<strong>可調色溫的 LED 吸頂燈</strong>（客廳、+1 分開開關），走道、廚房一起換；一顆約 0.3～0.8 萬</td></tr>
+          <tr><td>保護工程、拆舊冷氣和燈具</td><td data-label="預估" class="num">1～3 萬</td><td data-label="說明" class="wide">電梯和走道保護。<strong>家具、櫃子、窗簾和雜物都請屋主搬走</strong>，只剩舊冷氣和燈具要拆；舊冷氣可以請經銷商換新時順便拆除回收</td></tr>
+          <tr><td>全室大清潔、管委會保證金、雜項</td><td data-label="預估" class="num">2～4 萬</td><td data-label="說明" class="wide">完工後全室細清；保證金完工後退還</td></tr>
+          <tr><td><strong>系統櫃：次臥 1</strong></td><td data-label="預估" class="num">3～6 萬</td><td data-label="說明" class="wide">衣櫃加床頭櫃。<strong>下段和床一樣高的掀蓋箱</strong>放棉被，上段拉門或開放吊掛；床旁留一段固定檯面當床頭櫃，附插座和 USB</td></tr>
+          <tr><td><strong>系統櫃：玄關</strong></td><td data-label="預估" class="num">3～6 萬</td><td data-label="說明" class="wide">鞋櫃做到天花板，留透氣孔；可以加穿鞋椅和感應燈</td></tr>
+          <tr><td><strong>合計</strong></td><td data-label="合計" class="num key">約 79～144 萬</td><td data-label="說明" class="wide">大部分落在 <strong>105～120 萬</strong>，差最多的是廚具、冷氣和系統櫃。建議準備 120～125 萬含預備金。落地式除濕機、IKEA 櫃子算在家具家電</td></tr>
+          <tr><td>以後：次臥 2 系統櫃</td><td data-label="預估" class="num">2.5～4.5 萬</td><td data-label="說明" class="wide"><strong>未算入合計，有第二個小孩時再做。</strong>床頭櫃 20～25 公分深，衣櫃放床尾、避開開門範圍，寬度約 1 公尺。系統櫃不用配合大裝潢，到時找廠商來量就好；這次先把床頭的插座拉好</td></tr>
+          <tr><td>選配：客廳和走道天花板</td><td data-label="預估" class="num">3～8 萬</td><td data-label="說明" class="wide"><strong>未算入合計，看現場再決定。</strong>新冷氣裝在原位、管線沿用原本路線就不用做；冷氣要換位置或管線會外露才做</td></tr>
+          <tr><td>選配：配電盤換新</td><td data-label="預估" class="num">2～5 萬</td><td data-label="說明" class="wide"><strong>未算入合計，請設計師或水電師傅評估。</strong>要問：浴室和廚房有沒有漏電斷路器、還有沒有空位加迴路、契約容量夠不夠以後用 IH 爐</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="pc" style="margin-top:16px">
+    <div class="panel">
+      <h3>乳膠漆怎麼選</h3>
+      <ul class="list">
+        <li>乳膠漆是現在室內牆面最常用的漆，水性、味道小、好清潔，選它沒問題。</li>
+        <li><strong>不是所有乳膠漆都防霉</strong>：要選標明「防霉」或「抗菌」的產品，並有<strong>綠建材標章</strong>（甲醛和揮發物較低）。</li>
+        <li><strong>乳膠漆蓋不住菸漬</strong>：菸漬會慢慢從乳膠漆底下透出黃斑和味道，一定要<strong>先上封閉底漆</strong>，再上乳膠漆。報價單上要看到這一項。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>鋼琴房要注意</h3>
+      <ul class="list">
+        <li><strong>聲音主要從地板和牆壁傳給鄰居</strong>，窗戶只擋一部分。先從便宜的做起：鋼琴腳加<strong>防震墊</strong>、琴下鋪厚地毯、門縫貼氣密條。之後還是太吵，再加隔音窗或換隔音門；一般房間的窗戶比 +1 房的大面積窗小，加裝比較容易也比較便宜。</li>
+        <li>鋼琴靠牆時，不要靠在跟鄰居共用的那面牆。</li>
+        <li><strong>鋼琴怕潮濕</strong>：濕度維持在 45～60%。這間有冷氣，再放一台<strong>落地式除濕機</strong>，設定 50～55%；放一個濕度計看實際數字。</li>
+        <li>冷氣和除濕機的出風口都<strong>不要直接吹鋼琴</strong>；鋼琴不要靠外牆、窗邊，避開陽光直射，離牆約 5～10 公分。</li>
+        <li><strong>放哪裡</strong>：一個小孩時放次臥 2，靠和次臥 1 共用的長牆，不靠浴室那面；有兩個小孩時搬到客廳右側的牆，選可以接耳機的鋼琴（見「格局和房間配置」）。</li>
+        <li>先決定除濕機擺哪裡，請水電在旁邊留插座，不要拉延長線。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>要準備的錢（以 1,535 萬成交）</th><th class="num">金額</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>自備款 2 成</td><td data-label="金額" class="num">約 307 萬</td><td data-label="說明" class="wide">貸款 8 成 1,228 萬</td></tr>
+          <tr><td>買房稅費</td><td data-label="金額" class="num">約 30～50 萬</td><td data-label="說明" class="wide">契稅、代書費、規費、買方仲介費（1～2%）</td></tr>
+          <tr><td>裝潢</td><td data-label="金額" class="num">約 105～120 萬</td><td data-label="說明" class="wide">你的版本（常見範圍）</td></tr>
+          <tr><td>家具、家電、窗簾</td><td data-label="金額" class="num">約 30～80 萬</td><td data-label="說明" class="wide">沙發、床、餐桌、IKEA 收納櫃、冰箱、洗衣機、落地式除濕機、窗簾等</td></tr>
+          <tr><td>預備金</td><td data-label="金額" class="num">約 10 萬</td><td data-label="說明" class="wide">施工時才發現的問題</td></tr>
+          <tr><td><strong>合計</strong></td><td data-label="合計" class="num key">約 480～570 萬</td><td data-label="說明" class="wide"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="future">
+  <h2>20 年維修時程：這次不做，但要知道以後會來</h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>大約時間</th><th>項目</th><th class="num">粗估</th></tr></thead>
+        <tbody>
+          <tr><td>每年</td><td data-label="項目" class="wide">淨水濾心、冷氣清洗</td><td data-label="粗估" class="num">0.5～1.5 萬</td></tr>
+          <tr><td>5～8 年</td><td data-label="項目" class="wide">全室重新油漆一次</td><td data-label="粗估" class="num">10～15 萬</td></tr>
+          <tr><td>8～12 年</td><td data-label="項目" class="wide">暖風機、洗碗機、抽油煙機陸續換</td><td data-label="粗估" class="num">5～10 萬</td></tr>
+          <tr><td>10～15 年</td><td data-label="項目" class="wide">冷氣換一輪；熱水器再換一次</td><td data-label="粗估" class="num">27～38 萬</td></tr>
+          <tr><td>15～20 年</td><td data-label="項目" class="wide"><strong>浴室翻修</strong>：浴室已 25～30 年，防水和水管一起重做。主臥浴缸偏小、跨進去也不方便，到時可以改成無障礙淋浴、加扶手。兩間一間一間做，不用搬出去</td><td data-label="粗估" class="num">30～50 萬／間</td></tr>
+          <tr><td>20～25 年</td><td data-label="項目" class="wide">電線和配電盤整體檢查，視情況更新</td><td data-label="粗估" class="num">看狀況</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="list">
+      <li><strong>建議每年存 3～5 萬當房子維修基金</strong>，大項目來的時候不會壓力太大。</li>
+      <li><strong>全室水管不用換不鏽鋼</strong>：2016 年的大樓多半已經是不鏽鋼或耐熱塑膠管，不鏽鋼管可用 50 年以上。全換要打掉兩間浴室，等於浴室重做（60～120 萬），還會破壞現在沒漏的防水層。等 15～20 年翻修浴室時再一起換。</li>
+      <li><strong>先確認現在是什麼管</strong>：看水表後面、熱水器進出水管、廚房和浴室洗手台下面。銀色金屬、壓接接頭的是不鏽鋼。看到生鏽的鍍鋅鐵管，或第一道水是黃色的，再重新評估。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="brands">
+  <h2>細項、品牌和要注意的地方</h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>項目</th><th>常見品牌</th><th>要注意的地方</th></tr></thead>
+        <tbody>
+          <tr><td>冷氣</td><td data-label="品牌" class="wide"><strong>三菱電機</strong>：靜音大師（主力）、霧之峰（高階）</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>報價單要寫「三菱電機」和室內機、室外機的<strong>完整型號</strong>，不要只寫「三菱」</li>
+              <li>每間房的噸數照坪數和日照算；朝南的房間夏天較熱，可以選大一級。<strong>客廳那台要把餐廳、開放式廚房和 +1 一起算，約 13 坪，選 8.0kW</strong>；室內機位置要讓風吹得到 +1</li>
+              <li>選<strong>一級能效、R32 冷媒</strong>；問有沒有節能家電補助</li>
+              <li>問清楚標準安裝含幾米銅管，超過怎麼算；室外機放大樓指定位置</li>
+              <li>找有三菱電機授權的經銷商安裝，保固才完整</li>
+              <li>鋼琴房的冷氣可以選除濕功能好的機型，和落地式除濕機一起控制濕度</li>
+              <li>變頻一級能效雖然貴一點，20 年內大概只換一次，省下的電費比價差多</li>
+            </ul></td></tr>
+          <tr><td>封閉底漆（擋菸漬）</td><td data-label="品牌" class="wide">Zinsser（BIN、Cover Stain）、得利、虹牌的封閉底漆</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>菸漬和菸味最有效的是<strong>蟲膠底漆</strong>（如 Zinsser BIN）或油性封閉底漆，一般水性底漆擋不住</li>
+              <li>上漆前要先清洗牆面、打磨</li>
+              <li>天花板也要做，菸味最常留在天花板</li>
+              <li>油性和蟲膠底漆施工時味道重，要通風幾天</li>
+            </ul></td></tr>
+          <tr><td>乳膠漆</td><td data-label="品牌" class="wide">得利（Dulux）、虹牌、立邦（Nippon）、青葉</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>選有標明<strong>防霉、抗菌</strong>的系列，並有<strong>綠建材標章</strong></li>
+              <li>報價單要寫品牌、系列名稱和塗幾道（一般是批土、底漆、面漆兩道）</li>
+              <li>浴室天花板、靠窗的牆最容易發霉，可以用防霉等級較高的產品</li>
+              <li>顏色先買小罐試刷，燈光下看起來會不一樣</li>
+            </ul></td></tr>
+          <tr><td>浴室暖風機</td><td data-label="品牌" class="wide"><strong>三菱電機</strong>（其他常見：Panasonic、台達電、阿拉斯加）</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>選 <strong>220V</strong> 的機型較暖、乾得快，但要拉專用電源</li>
+              <li>先量浴室天花板的開口和高度，確定裝得下</li>
+              <li>排氣要接到原本的排風管</li>
+              <li><strong>公共衛浴應該沒有窗</strong>：選換氣量大、可以 24 小時換氣的機型，不然容易發霉</li>
+              <li>有無線遙控的比較方便</li>
+            </ul></td></tr>
+          <tr><td>隔音窗（以後需要再加）</td><td data-label="品牌" class="wide">YKK AP、LIXIL、正新、大同</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>玻璃選<strong>膠合玻璃</strong>，隔音比一般玻璃好</li>
+              <li>跟原本的窗之間留一段空氣層（約 5～10 公分以上），隔音效果較好</li>
+              <li>問能降低多少分貝</li>
+              <li>加在原窗內側，不會改到大樓外觀，管委會比較不會有意見</li>
+            </ul></td></tr>
+          <tr><td>隔音門（以後需要再加）</td><td data-label="品牌" class="wide">找門廠或統包訂做</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>門片要實心或有隔音填充，不要空心門</li>
+              <li>門框四周加<strong>氣密條</strong>，門下加<strong>自動降條</strong>（關門時自動封住門縫）</li>
+            </ul></td></tr>
+          <tr><td>系統櫃（次臥、玄關）</td><td data-label="品牌" class="wide">板材：Egger、克諾斯邦（Kronospan）等<br>五金（台灣）：川湖（King Slide）<br>五金（進口）：Blum、Hettich</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li><strong>下段：和床一樣高（約 45～50 公分）的掀蓋箱</strong>，放棉被、換季衣物。房間走道窄，抽屜拉不開，所以用掀蓋</li>
+              <li>掀蓋<strong>分段</strong>，每段 60～80 公分寬；每段加<strong>油壓棒</strong>，打開會撐住、不夾手</li>
+              <li><strong>床旁留一段固定檯面</strong>當床頭櫃，放手機、檯燈；插座和 USB 做在這段，不要做在掀蓋上</li>
+              <li><strong>上段</strong>：拉門或開放式吊掛。衣服橫掛要 55～60 公分深；做淺的就用正面拉出式衣桿。拉門軌道多吃 8～10 公分深</li>
+              <li>板材要<strong>防潮</strong>（例如 P2），甲醛等級 <strong>F1</strong>；棉被箱底板或背板留透氣孔，放除濕包；不要貼外牆</li>
+              <li>報價單要寫板材品牌、厚度、封邊方式、五金品牌和掀蓋油壓棒的規格；五金用台灣品牌就夠，問開關測試次數和保固年限</li>
+              <li><strong>插座、開關、冷氣管線先和系統櫃一起規劃</strong>，櫃子背板在插座位置開孔</li>
+              <li>玄關櫃留透氣孔，鞋子才不會悶出霉味；可以加感應燈和穿鞋椅</li>
+            </ul></td></tr>
+          <tr><td>收納櫃（主臥、客廳、+1）</td><td data-label="品牌" class="wide">IKEA 活動櫃</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>便宜、能移動和重組，房間用途改變也跟得上</li>
+              <li><strong>高櫃一定要固定在牆上</strong>（台灣有地震），用附的防倒五金。先確認是<strong>水泥牆還是輕隔間</strong>，輕隔間要用專用錨栓</li>
+              <li>淡水潮濕：衣櫃不要貼外牆，離牆 3～5 公分，櫃內放除濕包；塑合板長期吸濕會膨脹</li>
+              <li><strong>裝潢前先量好櫃子位置</strong>，插座、開關、冷氣管線不要被櫃子擋住</li>
+            </ul></td></tr>
+          <tr><td>天花板（如果要做）</td><td data-label="品牌" class="wide">矽酸鈣板（6mm 以上、有防火認證）</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>淡水潮濕，骨架用<strong>輕鋼架或防蟲處理過的角材</strong>，不要用一般木角材，容易受潮或長白蟻</li>
+              <li>留一個<strong>檢修孔</strong>，以後檢查冷氣管線不用拆</li>
+              <li>封板前拍下裡面的管線（捲尺入鏡）</li>
+              <li>報價要寫板材厚度、骨架材料、每坪單價和坪數</li>
+            </ul></td></tr>
+          <tr><td>插座、開關</td><td data-label="品牌" class="wide">Panasonic 國際牌</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>電腦桌和鋼琴室多留插座，電腦區可以留一個獨立迴路</li>
+              <li>床頭、沙發旁可以加 USB 插座</li>
+            </ul></td></tr>
+          
+          <tr><td>燈具</td><td data-label="品牌" class="wide">Panasonic 國際牌、Philips 飛利浦、舞光、東亞</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>每間房和客廳換<strong>可調光調色溫的 LED 吸頂燈</strong>；Panasonic、飛利浦保固和耐用度較好</li>
+              <li>選<strong>牆上開關也能切換</strong>的款式，遙控器不見也能用</li>
+              <li>燈的適用坪數要對；客廳和 +1 是同一個空間，<strong>各自一顆燈、分開開關</strong>，坐在 +1 才夠亮；請師傅看燈座位置</li>
+              <li>年紀大眼睛需要更多光，客廳和廚房寧可亮一點</li>
+              <li>選有「無藍光危害」、高演色性的燈</li>
+              <li>色溫：客廳、臥室用暖白（約 3000～4000K），電腦桌和琴譜架用較白的光</li>
+            </ul></td></tr>
+          <tr><td>熱水器</td><td data-label="品牌" class="wide">櫻花、林內、豪山</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>選<strong>強制排氣型</strong>，裝在室外或通風的陽台，不能裝在室內或封起來的陽台</li>
+              <li>公升數照兩間浴室同時用水選，常見 13～16 公升</li>
+              <li>裝在全戶淨水後面；約 10 年要再換</li>
+            </ul></td></tr>
+          <tr><td>落地式除濕機（家電，另外買）</td><td data-label="品牌" class="wide">日立、Panasonic、三菱電機</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>鋼琴房優先放一台，濕度維持 45～60%</li>
+              <li>選一級能效、有連續排水功能的，不用天天倒水</li>
+            </ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin:12px 0 0">品牌是台灣常見的選擇，不是排名。型號和價格以報價和現場為準。</p>
+  </div>
+</section>
+
+<section id="kitchen">
+  <h2>廚房：檯面高度和細節</h2>
+  <div class="pc">
+    <div class="panel">
+      <h3>這間的廚房（1.7 坪、開放式、一字型）</h3>
+      <ul class="list">
+        <li><strong>檯面約 2.7～3 米</strong>：水槽 80＋洗碗機 60＋備料 60＋爐台 70＝270 公分，剛好放得下；量起來不夠就改 <strong>45 公分寬的洗碗機</strong></li>
+        <li><strong>冰箱放對面</strong>（和次臥 1 共用的牆），旁邊加一個 IKEA 高櫃當食物櫃；兩排之間的走道留 <strong>100～120 公分</strong>，兩個人才錯得開</li>
+        <li><strong>開放式，油煙會跑到客廳</strong>：抽油煙機要看風量規格、選吸力強的；想要的話，廚房和餐廳之間可以加玻璃拉門（約 3～6 萬，未算入預算）</li>
+        <li>熱水器、洗衣機、總水閥應該在旁邊的工作陽台，全戶淨水也可以裝那裡；看屋時確認</li>
+        <li>看屋時要量：檯面那面牆的總長、到次臥 1 牆的距離</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>檯面高度：190 公分和 157 公分一起用</h3>
+      <ul class="list">
+        <li>各自的理想高度（身高 ÷ 2 ＋ 5～10 公分）：<strong>190 公分約 100～105</strong>、<strong>157 公分約 84～89</strong>，差了 15 公分左右，一個高度不可能兩個人都剛好</li>
+        <li>原則：<strong>矮的人墊高容易，高的人變矮很難</strong>。所以檯面取中間偏高，再讓 157 公分的人用踏台補</li>
+        <li><strong>備料區、水槽：約 92 公分</strong>。157 公分用<strong>踢腳板內建的抽拉式踏台</strong>（約 10 公分，平常收在櫃子底下）；190 公分切菜時用厚一點的砧板（約 4～5 公分）墊高</li>
+        <li><strong>爐台：約 86～88 公分</strong>，比備料區低。鍋子本身有高度，157 公分炒菜剛好，190 公分攪拌也不會太彎</li>
+        <li>水槽選<strong>淺一點</strong>（約 20 公分深）、下嵌式，190 公分洗碗比較不用彎腰</li>
+        <li>L 型廚房可以讓其中一段（例如放電器、沖咖啡的那段）做到 95～100 公分，給 190 公分的人備料</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>吊櫃和抽油煙機：兩個人都要顧</h3>
+      <ul class="list">
+        <li><strong>抽油煙機會撞頭</strong>：爐台 87 公分＋離爐面 65～75 公分，抽油煙機底部大約在 152～162 公分，190 公分站在爐前會撞到或擋視線。選<strong>斜背式（近吸式）</strong>抽油煙機，前面是斜的，比較不會撞頭；高度照說明書取允許範圍的上限</li>
+        <li><strong>吊櫃 157 公分拿不到上層</strong>：吊櫃底部離檯面約 60～70 公分，下層 157 公分還拿得到，上層要裝<strong>下拉式升降拉籃</strong>，或上層只放不常用的東西</li>
+        <li>常用的東西放下櫃抽屜，抽屜比門片好拿，兩個人都方便</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>怎麼確認</h3>
+      <ul class="list">
+        <li><strong>兩個人一起去廚具展示間</strong>，在不同高度的檯面實際切菜、洗碗、炒菜</li>
+        <li>在家用紙箱或書疊到 87、92、100 公分，兩個人各試幾分鐘</li>
+        <li>157 公分站在 10 公分的踏台上試 92 公分，確認踏台夠穩、夠寬</li>
+        <li>高度確定後，丈量時寫進報價單：備料區、水槽、爐台各幾公分</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>先決定的事</h3>
+      <ul class="list">
+        <li><strong>瓦斯爐還是 IH 爐</strong>：現在用瓦斯爐也可以，但<strong>先預留 IH 爐的 220V 專用迴路（5.5mm²）</strong>。年紀大後 IH 比較安全，以後換爐不用拆檯面</li>
+        <li><strong>洗碗機</strong>：要（見下方）；<strong>淨水</strong>：全戶過濾＋廚房生飲（見下方）</li>
+        <li>冰箱、電鍋、微波爐、烤箱、氣炸鍋放哪裡，各需要一個插座或迴路</li>
+        <li>一字型還是 L 型；水槽、備料區、爐台的順序照做菜的流程排</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>材料和品牌</h3>
+      <ul class="list">
+        <li><strong>檯面：石英石</strong>（已決定，好清潔、20 年都用得住）。厚度至少 2 公分；<strong>不能直接放熱鍋</strong>；轉角接縫位置先確認、要做到幾乎看不出來；水槽做<strong>下嵌式</strong>；選帶一點紋路的顏色最不挑保養</li>
+        <li><strong>櫃體</strong>：防潮板材、甲醛等級 F1；<strong>水槽下用不鏽鋼桶身</strong>，那裡最容易受潮爛掉</li>
+        <li><strong>下櫃多做抽屜、少用門板</strong>：老了不用彎腰往深處找；滑軌選全展開、有阻尼、承重 30 公斤以上</li>
+        <li><strong>三機</strong>：選 CP 值高、維修站多的國產品牌，櫻花、林內、豪山、喜特麗。有洗碗機就不用烘碗機；熱水器這次一起換</li>
+        <li><strong>五金</strong>：台灣品牌（如川湖）就可以，看規格不看產地；Blum 更耐用但較貴</li>
+        <li><strong>水管</strong>：廚房這段換 304 不鏽鋼</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>電路（這次要重拉）</h3>
+      <ul class="list">
+        <li>冰箱：獨立迴路，2.0mm</li>
+        <li>微波爐／烤箱、電鍋／熱水瓶：各一個迴路，2.0mm</li>
+        <li>IH 爐（如果選）：220V 獨立迴路，5.5mm²</li>
+        <li>洗碗機：獨立迴路，線徑照說明書</li>
+        <li>檯面上方多留 2～3 組插座給小家電；抽油煙機、生飲淨水器在櫃內留插座；全戶淨水如果是自動反洗，旁邊留插座</li>
+        <li>不用全部拉 5.5mm²：照上面分迴路就好</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>洗碗機</h3>
+      <ul class="list">
+        <li><strong>嵌入式 60 公分寬</strong>最常見，一次可以洗一家人一天的碗；45 公分寬適合空間小的廚房</li>
+        <li><strong>放在水槽旁邊</strong>，給排水最短；不要放在轉角，門打開會卡到旁邊的抽屜</li>
+        <li>洗碗機門打開時會佔走道，兩個人同時在廚房時要留得過去</li>
+        <li>電：<strong>獨立迴路</strong>；歐規機型很多是 220V，買之前先確認電壓，水電照機型拉線</li>
+        <li>給水接冷水角閥；排水接到水槽的排水管，排水管要<strong>拉高一段再往下</strong>（或照說明書加防虹吸），避免髒水倒流回洗碗機</li>
+        <li>檯面 92 公分比一般高，洗碗機上方會多出幾公分空隙，請廚具廠用面板補平；那一段的踢腳板換成洗碗機的，抽拉踏台放在其他位置</li>
+        <li>選擇：<strong>櫻花、林內、Panasonic</strong>，CP 值高、維修方便，不用進口高階款。確認放得下大鍋具、有烘乾</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>全戶淨水</h3>
+      <ul class="list">
+        <li><strong>全戶過濾不能直接生飲</strong>：它主要過濾泥沙、鐵鏽和氯，讓洗澡、洗衣的水比較乾淨。喝的水要在廚房水槽下另外裝<strong>生飲淨水器</strong>（RO 逆滲透或超濾）</li>
+        <li><strong>裝在全屋總進水的位置</strong>：先確認水從哪裡進到屋內（常在陽台或廚房附近）、旁邊有沒有約 50×50 公分的空間</li>
+        <li>要裝在<strong>熱水器前面</strong>，熱水也會過濾，也能保護熱水器</li>
+        <li>要裝<strong>旁通閥</strong>：換濾心或故障時切到旁通，家裡不會停水</li>
+        <li>自動反洗的機型要預留<strong>排水</strong>和<strong>插座</strong></li>
+        <li>注意<strong>水量和水壓</strong>：要能應付兩間浴室和廚房同時用水；16 樓的水壓靠大樓加壓，選流量夠大的機型，裝完試試兩間同時洗澡水夠不夠</li>
+        <li>濾心要定期換，換的費用和頻率在買之前問清楚；裝在容易換的位置</li>
+        <li>洗碗機的給水可以接在淨水之後，比較不會留水垢</li>
+        <li>選<strong>標準規格濾心</strong>（10 吋或 20 吋）的機型，品牌停產也買得到通用濾心</li>
+        <li>常見品牌：3M、Everpure、Pentair、賀眾牌、普德</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="electric">
+  <h2>電線、迴路、電箱</h2>
+  <div class="panel">
+    <p style="margin-top:0"><strong>先看懂單位：</strong>電線有兩種寫法。寫 <strong>mm</strong>（例如 2.0mm）的是<strong>單芯實心線</strong>，數字是線的直徑；寫 <strong>mm²</strong>（例如 5.5mm²）的是<strong>絞線</strong>，由很多細銅線絞在一起，數字是截面積。數字越大，能承受的電流越大。統包說的「2.0」和「5.5」就是這兩種。</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>用途</th><th>常見線徑</th><th>無熔絲開關</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>照明</td><td data-label="線徑">2.0mm 單芯</td><td data-label="開關">15～20A</td><td data-label="說明" class="wide">1.6mm 也合法，但 2.0mm 比較有餘裕</td></tr>
+          <tr><td>一般插座（客廳、房間）</td><td data-label="線徑">2.0mm 單芯</td><td data-label="開關">20A</td><td data-label="說明" class="wide">一個迴路不要串太多房間；客廳和臥室分開</td></tr>
+          <tr><td>冷氣（每台專用）</td><td data-label="線徑">2.0mm～5.5mm²</td><td data-label="開關">依機型 15～30A</td><td data-label="說明" class="wide"><strong>照三菱電機說明書要求的線徑和開關</strong>。小房間的機型多半 2.0mm 就夠，客廳的大台通常要 3.5mm² 或 5.5mm²。舊迴路要確認夠不夠新冷氣用</td></tr>
+          <tr><td>浴室暖風機（每台專用）</td><td data-label="線徑">2.0mm～3.5mm²</td><td data-label="開關">依機型，多為 20A</td><td data-label="說明" class="wide">220V 機型要拉新的專用迴路</td></tr>
+          <tr><td>廚房（微波爐、電鍋、烤箱）</td><td data-label="線徑">2.0mm～5.5mm²</td><td data-label="開關">20～30A</td><td data-label="說明" class="wide">耗電大的電器各自一個迴路，不要同時用就跳電；IH 爐、烤箱用 220V 的要 5.5mm²</td></tr>
+          <tr><td>冰箱</td><td data-label="線徑">2.0mm 單芯</td><td data-label="開關">20A</td><td data-label="說明" class="wide">最好獨立，避免其他電器跳電時冰箱一起斷電</td></tr>
+          <tr><td>洗衣機、烘衣機</td><td data-label="線徑">2.0mm～5.5mm²</td><td data-label="開關">20～30A</td><td data-label="說明" class="wide">烘衣機或 220V 洗脫烘要專用迴路</td></tr>
+          <tr><td>+1 電腦區、鋼琴室</td><td data-label="線徑">2.0mm 單芯</td><td data-label="開關">20A</td><td data-label="說明" class="wide">+1 的兩台電腦獨立一個迴路，避免冷氣啟動時影響電腦；桌面高度插座 6～8 組</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin:20px 0 6px;font-size:1.05rem">其他要注意的</h3>
+    <ul class="list" style="margin-top:0">
+      <li><strong>漏電斷路器</strong>：浴室、廚房、陽台這些潮濕的地方，插座迴路要裝漏電斷路器，這是法規要求。</li>
+      <li><strong>接地</strong>：每個插座都要有接地線（綠色），冷氣、洗衣機、暖風機一定要接地。</li>
+      <li><strong>電線要穿管</strong>：電線要穿在 PVC 管或浪管裡，不能直接埋進牆裡或丟在天花板上。</li>
+      <li><strong>總電箱</strong>：請水電師傅看總開關容量夠不夠，新增迴路有沒有空位；換新的無熔絲開關可以選士林電機。<strong>整個配電盤要不要換新，請設計師或水電師傅評估</strong>，並留 2～3 個空位給以後加迴路。每個開關都<strong>貼上標籤</strong>（例如「主臥冷氣」），以後跳電好找。</li>
+      <li><strong>電線品牌</strong>：太平洋電線、華新麗華、大亞，線上要印有 CNS 標示和規格。可以在施工現場看線上印的字，確認跟報價一樣。</li>
+      <li><strong>全部用 5.5mm² 可以嗎</strong>：可以但沒必要。插座本身只能承受 15A，線再粗插座也不會變耐用；5.5mm² 絞線粗又硬，接一般插座要另外壓端子，材料和工都比較貴。真正有用的是<strong>耗電大的電器各拉一個獨立迴路</strong>，線徑照電器說明書。</li>
+      <li><strong>網路線</strong>：每個房間和電視拉 Cat6 網路線，集中到一個位置放數據機和路由器；趁油漆前拉好，小孩長大每間都用得到。</li>
+      <li><strong>這間的重點</strong>：10 年屋原本的線路多半還能用，<strong>不用全換</strong>。要做的是新增暖風機迴路、廚房重拉專用迴路（含預留 IH 爐）、確認冷氣迴路夠不夠新冷氣用、電腦桌和鋼琴室除濕機旁加插座、拉網路線，其他用原本的。</li>
+    </ul>
+    <p class="note" style="margin:12px 0 0">線徑和開關大小要由合格水電師傅依電器規格和實際距離決定，這張表是常見做法，讓你看報價和跟師傅溝通時有概念。</p>
+  </div>
+</section>
+
+<section id="water">
+  <h2>水管細節</h2>
+  <div class="panel">
+    <p style="margin-top:0"><strong>你的版本浴室不動，廚房重做，全室水管不換。</strong>下面「這間要做的」和表格裡的「廚房」都適用；浴室的部分是以後翻修時的參考，也可以用來判斷原本的管線好不好。</p>
+    <h3 style="margin:16px 0 6px;font-size:1.05rem">這間要做的</h3>
+    <ul class="list" style="margin-top:0">
+      <li><strong>冷氣排水管</strong>：4 台冷氣的排水管要全程往下，每公尺至少降 1 公分，中間不能有凸起或低窪積水；穿牆孔要外低內高。排到陽台排水孔或大樓規定的位置，<strong>不要直接接進雨水管或汙水管</strong>，可能倒灌或有臭味，先問管委會怎麼排。</li>
+      <li><strong>暖風機排風</strong>：接到原本浴室的排風管，接頭要封好，不然濕氣會跑進天花板。</li>
+      <li><strong>浴室小修</strong>：舊矽利康割掉重打<strong>防霉矽利康</strong>；地板排水孔換成<strong>防臭地排</strong>（幾百到一千多元），擋住排水管的臭味和蟲。</li>
+      <li><strong>除濕機排水</strong>：鋼琴房的落地式除濕機在房間裡沒有排水口，選水箱大的機型定時倒水；想連續排水，水管要能接到陽台或浴室。</li>
+      <li><strong>熱水器換新</strong>：強制排氣型，裝在室外或通風陽台；進出水管順便換 304 不鏽鋼。</li>
+      <li><strong>確認原本的水管材質</strong>：看水表後面、熱水器、洗手台下面，不鏽鋼就不用動。</li>
+      <li><strong>總水閥</strong>：確認在哪裡、關得起來，貼上標示。</li>
+      <li><strong>全戶淨水</strong>：裝在總進水之後、熱水器之前，加旁通閥；反洗排水接到附近的排水孔。</li>
+      <li><strong>洗碗機</strong>：給水接冷水角閥，排水接水槽排水管並防倒流。</li>
+    </ul>
+
+    <h3 style="margin:20px 0 6px;font-size:1.05rem">馬桶和浴室異味</h3>
+    <ul class="list" style="margin-top:0">
+      <li><strong>馬桶底下要用防臭墊圈</strong>：馬桶和地面糞管接合的地方，要放專用的防臭墊圈（油泥圈或矽膠法蘭）。臭味大多是這裡沒封好，<strong>光靠外面打一圈矽利康擋不住臭味</strong>。</li>
+      <li><strong>馬桶外圈的矽利康後面留一小段不打</strong>：這是師傅間常見的做法，底下漏水時水會從後面流出來，看得到；整圈封死的話，漏水會悶在底下很久才發現。但不是每個師傅都這樣做，要照馬桶說明書，跟師傅確認。</li>
+      <li><strong>馬桶臭味也可能是通氣不良</strong>：排水管沒有通氣，沖水時會把存水吸走，臭味就上來了。浴室不動的話，如果有臭味，先請水電師傅檢查墊圈和通氣。</li>
+      <li><strong>防臭地排</strong>：排水孔裡有存水或彈片，隔住下水道的臭味。</li>
+      <li><strong>淋浴區和乾區各一個排水孔</strong>：有些浴室會這樣做，一個堵住時另一個還能排水。你的浴室不動，原本是怎樣就維持。</li>
+      <li><strong>檢修孔</strong>：天花板要留一個可以打開的檢修孔，以後檢查暖風機、排風管、樓上漏水時不用拆天花板。</li>
+    </ul>
+
+    <h3 style="margin:20px 0 6px;font-size:1.05rem">管線做法參考（廚房這次會用到）</h3>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>項目</th><th>常見做法</th><th>要注意的地方</th></tr></thead>
+        <tbody>
+          <tr><td>給水管（冷水、熱水）</td><td data-label="做法" class="wide"><strong>304 不鏽鋼管</strong>，壓接或焊接</td><td data-label="注意" class="wide">給水不要用 PVC 管；熱水管要包<strong>保溫材</strong>，比較快出熱水也省電省瓦斯；總管通常 6 分（3/4 吋），分支 4 分（1/2 吋）</td></tr>
+          <tr><td>給水打壓測試</td><td data-label="做法" class="wide">封牆前用打壓機加壓，放一段時間看壓力有沒有掉</td><td data-label="注意" class="wide"><strong>一定要做</strong>；拍下開始和結束時的壓力錶，壓力沒掉才能封牆</td></tr>
+          <tr><td>排水管</td><td data-label="做法" class="wide">PVC 管（排水用 B 管）</td><td data-label="注意" class="wide">要有洩水坡度；轉彎不要用直角，用兩個 45 度，比較不會塞；每個排水點都要有<strong>存水彎</strong>防臭</td></tr>
+          <tr><td>馬桶糞管</td><td data-label="做法" class="wide">原位不動最省</td><td data-label="注意" class="wide">買新馬桶前先量<strong>管距</strong>（牆面到糞管中心，常見 30 或 40 公分），買錯裝不上；移位要墊高地板，不建議</td></tr>
+          <tr><td>浴室防水</td><td data-label="做法" class="wide">拆到見底後重做防水層</td><td data-label="注意" class="wide">淋浴區防水做到天花板，其他牆至少 1.8～2 公尺；完成後做 <strong>48 小時積水測試</strong>，請樓下看天花板有沒有滲水</td></tr>
+          <tr><td>廚房</td><td data-label="做法" class="wide">水槽、洗碗機、淨水器</td><td data-label="注意" class="wide">洗碗機要預留給水、排水和插座；淨水器要預留冷水接頭和插座；水槽下方排水要有存水彎</td></tr>
+          <tr><td>熱水器</td><td data-label="做法" class="wide">瓦斯或電熱水器</td><td data-label="注意" class="wide">瓦斯熱水器要裝在通風的地方（陽台），不能裝在室內或封起來的陽台；離浴室越近，等熱水越快</td></tr>
+          <tr><td>洗衣機</td><td data-label="做法" class="wide">給水龍頭＋排水孔</td><td data-label="注意" class="wide">排水孔要防臭、防溢；龍頭選有止水功能的（水管脫落會自動關水）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="photos">
+  <h2>施工拍照紀錄</h2>
+  <div class="panel">
+    <p style="margin-top:0">拍照是為了兩件事：<strong>確認用的材料跟報價一樣</strong>，以及<strong>以後要修、要釘東西時知道管線在哪</strong>。可以跟統包講好，每天在 LINE 群組傳進度照片；你自己去現場也拍。照片按日期和工項建資料夾存好。</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>什麼時候</th><th>要拍什麼</th></tr></thead>
+        <tbody>
+          <tr><td>開工前</td><td data-label="要拍什麼" class="wide">全屋每個房間、每面牆、天花板、地板、窗戶、浴室、廚房的原本樣子，包括原本就有的刮痕和瑕疵；<strong>電梯和公共走道</strong>也要拍，避免完工後管委會說是你們弄壞的</td></tr>
+          <tr><td>材料進場</td><td data-label="要拍什麼" class="wide">每種材料的<strong>包裝、品牌、型號、規格標籤</strong>：
+            <ul class="list" style="margin:4px 0 0">
+              <li>電線：線上印的品牌、線徑、CNS 標示</li>
+              <li>封閉底漆、乳膠漆：油漆桶的品牌、系列名稱</li>
+              <li>廚具：板材標籤（品牌、F1 甲醛等級）、不鏽鋼桶身、五金包裝；石英石檯面的品牌</li>
+              <li>系統櫃：板材標籤（品牌、防潮等級、F1）、五金和油壓棒的包裝</li>
+              <li>冷氣、熱水器、洗碗機：銘牌（型號、序號），保固要用</li>
+              <li>暖風機、燈具、插座開關：包裝和型號</li>
+              <li>矽利康：確認是防霉的</li>
+            </ul></td></tr>
+          <tr><td>封起來之前</td><td data-label="要拍什麼" class="wide"><strong>最重要</strong>：牆裡、天花板裡的電線管、冷氣銅管和排水管，封板或批土前拍；<strong>拍的時候放捲尺入鏡</strong>，標出距離地面和牆角多遠。以後要鑽孔、掛東西，就知道哪裡不能鑽</td></tr>
+          <tr><td>施工中</td><td data-label="要拍什麼" class="wide">菸味處理：清洗、打磨、上封閉底漆各一張（確認真的有上封閉底漆）；電箱：新增的開關和標籤；冷氣排水管的走向</td></tr>
+          <tr><td>完工驗收</td><td data-label="要拍什麼" class="wide">每個房間完工的樣子、電箱標籤、所有設備的型號和序號；有瑕疵就拍下來標記，列在驗收清單裡，修好再拍一次</td></tr>
+          <tr><td>收齊文件</td><td data-label="要拍什麼" class="wide">保固書、說明書、發票，和<strong>水電配置圖</strong>（插座、迴路、管線位置），掃描或拍照存一份電子檔</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="checklist">
+  <h2>各工項監工和驗收細節</h2>
+  <p class="note" style="margin:-6px 0 12px">整理自網路上常見的裝修監工分享和廠商說明，不是正式規範。有具體數字的，以設備說明書和師傅的專業判斷為準。</p>
+  <div class="pc">
+    <div class="panel">
+      <h3>開工前</h3>
+      <ul class="list">
+        <li>所有電器、插座、燈的位置<strong>在水電施工前就決定好</strong>，之後再改會位置不對或數量不夠</li>
+        <li>拿到平面圖、水電配置圖，確認跟現場一致</li>
+        <li>自己做一份<strong>材料核對表</strong>：每種材料的品牌、型號，進場時一項一項對</li>
+        <li>跟統包講好每天在 LINE 群組回報進度和照片；重要的事用文字確認，對話紀錄留著</li>
+        <li>管委會施工申請、保證金、電梯和走道保護</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>電</h3>
+      <ul class="list">
+        <li>電線穿管，不能直接埋；看線上印的品牌、線徑和 CNS 標示</li>
+        <li>浴室、廚房、陽台這些潮濕的地方裝漏電斷路器</li>
+        <li>電箱每個開關都要標示是哪個迴路</li>
+        <li>核對每個開關的安培數和電線線徑有沒有搭配</li>
+        <li>驗收時用<strong>插座檢測器</strong>（幾百元）一個一個插，確認接線和接地正確；所有開關、燈都試一次</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>冷氣</h3>
+      <ul class="list">
+        <li>確認是三菱電機和報價的型號，拍室內外機銘牌</li>
+        <li>冷媒銅管不能凹折；<strong>不要埋進牆裡</strong>，走明管或用木作、管槽包起來，以後漏冷媒才好檢查</li>
+        <li>銅管和排水管要包保溫材；戶外日曬雨淋的部分可以加管槽，保溫材比較不會老化</li>
+        <li>安裝完要<strong>抽真空</strong>，把管內空氣和水分排掉，請師傅給你看真空錶</li>
+        <li>排水管全程往下，每台裝完<strong>倒水測試</strong>，看排水順不順</li>
+        <li>試機：開最低溫、最大風速跑 10～15 分鐘，看出風夠不夠冷、排水順不順、室外機有沒有怪聲</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>菸味處理和油漆</h3>
+      <ul class="list">
+        <li>工序：清洗牆面 → 刮除鬆脫舊漆 → <strong>封閉底漆</strong> → 批土補平 → <strong>全面打磨</strong> → 乳膠漆兩道以上</li>
+        <li>批土和打磨不能省，牆面才平；確認真的有上封閉底漆（拍照）</li>
+        <li>天花板也要做，菸味最常留在天花板</li>
+        <li>完工後 1～2 天內驗收，<strong>白天自然光下</strong>看；站在離牆約 1 公尺看顏色均不均勻</li>
+        <li>拿手電筒貼著牆側照，看平不平、有沒有刷痕和凹凸</li>
+        <li>角落、插座和開關周圍有沒有漏漆或沾到漆；關窗一天後聞看看還有沒有菸味</li>
+        <li>一般油漆工期約 5～10 天，批土多會更久</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>廚具、系統櫃和 IKEA 櫃子</h3>
+      <ul class="list">
+        <li>廚具板材甲醛等級要 <strong>F1</strong>，看板材標籤；水槽下確認是不鏽鋼桶身</li>
+        <li>檯面<strong>高度照報價單</strong>（備料區、水槽、爐台各幾公分），用捲尺量；用水平儀 App 確認水平</li>
+        <li>石英石接縫平整、看不太出來；水槽和檯面接縫的矽利康連續</li>
+        <li>每扇門、每個抽屜開關幾次，聽有沒有異音，阻尼有沒有作用</li>
+        <li>洗碗機跑一次完整程序，看水槽下有沒有漏水、排水有沒有倒流</li>
+        <li>系統櫃：板材標籤和報價一樣；櫃子水平、推了不會晃；門片縫隙一樣寬；<strong>每段掀蓋都打開幾次</strong>，油壓棒撐得住、不會自己掉下來；插座孔對準插座</li>
+        <li>IKEA 高櫃：<strong>確認有鎖在牆上</strong>，用手推推看會不會晃</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>暖風機（以後加隔音窗、門時也適用）</h3>
+      <ul class="list">
+        <li>暖風機：開暖風、換氣、乾燥各試一次；看排氣有沒有接好，天花板周圍密合</li>
+        <li>隔音窗：開關順暢、鎖得緊；關窗時跟原本的窗比較，聽聲音有沒有明顯變小</li>
+        <li>隔音門：關門時門下的自動降條有沒有降下封住；四周氣密條密合</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>浴室小修</h3>
+      <ul class="list">
+        <li>舊矽利康要<strong>完全割乾淨</strong>、擦乾再打新的，不能直接疊上去；用防霉矽利康，打完 24 小時內不要碰水</li>
+        <li>換防臭地排後倒水測試，看排得順不順、有沒有臭味</li>
+        <li>浴室不動，但還是要檢查：問樓下 15 樓天花板有沒有水痕；用乾的衛生紙擦馬桶底部，看有沒有濕；水箱滴幾滴色素，15 分鐘後看馬桶裡有沒有變色（有就是水箱漏水）</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>驗收時帶這些工具</h3>
+      <ul class="list">
+        <li><strong>插座檢測器</strong>：檢查插座接線和接地</li>
+        <li><strong>手電筒</strong>：側照牆面看平整度和瑕疵</li>
+        <li><strong>手機水平儀 App</strong>：量櫃子、檯面</li>
+        <li><strong>捲尺</strong>：核對尺寸</li>
+        <li><strong>紙膠帶和筆</strong>：瑕疵貼上標記，拍照列成清單，修好再拍一次</li>
+        <li><strong>一桶水</strong>：測排水</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="items">
+  <h2>全室翻修的參考細項（以後想加做時參考）</h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>項目</th><th class="num">預估</th><th>這間要注意的地方</th></tr></thead>
+        <tbody>
+          <tr><td>保護工程、拆除清運</td><td data-label="預估" class="num">8～20 萬</td><td data-label="注意" class="wide">電梯、公共走道要做保護；拆舊天花板、舊櫃子、地板、浴室、廚房。有菸味的木作櫃建議全拆，不要保留</td></tr>
+          <tr><td><strong>菸味處理</strong></td><td data-label="預估" class="num">3～8 萬</td><td data-label="注意" class="wide">牆面和天花板清洗、打磨，上<strong>封閉底漆</strong>（能擋菸漬的那種）再上面漆；舊窗簾、舊櫃子丟掉；排風管清洗。這筆是在一般油漆之外另外加的</td></tr>
+          <tr><td>水電</td><td data-label="預估" class="num">15～35 萬</td><td data-label="注意" class="wide">10 年屋管線多半還能用，先檢查再決定換不換。要新增：廚房專用迴路、每台冷氣專用迴路、烘衣機或洗脫烘、除濕機；每個房間都拉網路線（Cat6）；插座數量一次加夠</td></tr>
+          <tr><td><strong>雙層氣密窗</strong></td><td data-label="預估" class="num">25～50 萬</td><td data-label="注意" class="wide">16 樓風壓大，要問<strong>抗風壓、水密性等級</strong>（水密性越高越不會滲水）；玻璃用複層玻璃，隔音隔熱較好；鋁框和五金要耐鹽分；外框顏色要符合管委會規定。濕式施工防水較好但較貴</td></tr>
+          <tr><td>冷氣</td><td data-label="預估" class="num">20～35 萬</td><td data-label="注意" class="wide">客廳 1 台＋3 房各 1 台，變頻、一對一；原本的冷氣用了約 10 年又有菸味，建議換新。室外機要放在大樓規定的位置</td></tr>
+          <tr><td><strong>除濕和換氣</strong></td><td data-label="預估" class="num">10～25 萬</td><td data-label="注意" class="wide">裝了氣密窗後室內不太通風，建議裝<strong>全熱交換器</strong>（換新鮮空氣、不用開窗）；淡水濕度高，可加<strong>吊隱式除濕機</strong>藏在天花板，排水要先規劃好</td></tr>
+          <tr><td>浴室（2 間）</td><td data-label="預估" class="num">30～60 萬</td><td data-label="注意" class="wide">拆到見底就要重做防水，淋浴區防水做到天花板；裝<strong>浴室暖風機</strong>（冬天保暖、平常烘乾浴室）；乾濕分離</td></tr>
+          <tr><td>廚房</td><td data-label="預估" class="num">15～35 萬</td><td data-label="注意" class="wide">廚具、檯面、抽油煙機、爐具；想要洗碗機要先預留位置和水電；開放式或封閉式先決定</td></tr>
+          <tr><td>天花板、照明</td><td data-label="預估" class="num">10～20 萬</td><td data-label="注意" class="wide">平釘天花板可以把冷氣管、除濕機、全熱交換器藏起來；燈具用 LED</td></tr>
+          <tr><td>地板</td><td data-label="預估" class="num">10～18 萬</td><td data-label="注意" class="wide">淡水潮濕，木地板選<strong>耐潮</strong>的（SPC 石塑地板或耐潮超耐磨），或用磁磚</td></tr>
+          <tr><td>油漆</td><td data-label="預估" class="num">8～15 萬</td><td data-label="注意" class="wide">全室牆面和天花板；選防霉、低甲醛的漆</td></tr>
+          <tr><td>系統櫃、木作收納</td><td data-label="預估" class="num">30～60 萬</td><td data-label="注意" class="wide">衣櫃、玄關櫃、電視櫃、書櫃；系統櫃比木作便宜。板材選防潮的（台灣淡水這種環境很重要），問清楚甲醛等級</td></tr>
+          <tr><td>房門、浴室門</td><td data-label="預估" class="num">6～15 萬</td><td data-label="注意" class="wide">舊門如果有菸味或不喜歡可以換；浴室門選防水材質</td></tr>
+          <tr><td>設計費（找設計師才有）</td><td data-label="預估" class="num">10～25 萬</td><td data-label="注意" class="wide">每坪約 3,000～8,000 元；統包通常不收設計費，但設計比較陽春</td></tr>
+          <tr><td>清潔、管委會保證金、雜項</td><td data-label="預估" class="num">3～8 萬</td><td data-label="注意" class="wide">完工細清；管委會通常要收施工保證金（完工退還）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin:12px 0 0">這是全部翻修的行情，合計約 200～420 萬。你的版本只取其中一部分：廚房重做，地板、浴室、管線、窗戶、櫃子只做次臥和玄關的系統櫃，其他用 IKEA。</p>
+  </div>
+</section>
+
+<section id="needs">
+  <h2>需求清單：先想好再去談</h2>
+  <div class="pc">
+    <div class="panel">
+      <h3>空間怎麼用</h3>
+      <ul class="list">
+        <li>3 房＋1 怎麼分配：見上面「格局和房間配置」的一個小孩、兩個小孩兩種配置</li>
+        <li>有沒有人在家工作，需要獨立書房？</li>
+        <li>廚房要開放式還是封閉式？常不常煮飯？</li>
+        <li>衣服怎麼乾：陽台曬、烘衣機、還是除濕機加室內曬？</li>
+        <li>收納：鞋子、行李箱、吸塵器、嬰兒車放哪裡？</li>
+        <li>客廳要電視還是投影？</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>為 20 年後先準備</h3>
+      <ul class="list">
+        <li><strong>小孩房</strong>：先當書房或客房，家具用活動的，以後好改</li>
+        <li><strong>防墜</strong>：16 樓，有小孩後要裝窗戶限位器或隱形鐵窗。法規允許家中有 12 歲以下兒童的住戶裝防墜設施，但要先跟管委會確認樣式</li>
+        <li><strong>電動車充電</strong>：坡道平面車位，可以先問管委會能不能裝充電樁、電要從哪裡拉</li>
+        <li><strong>插座和網路</strong>：一次預留夠，以後不用再打牆</li>
+        <li><strong>地板和轉角</strong>：選好清理、不易刮傷的材質，轉角少用尖角</li>
+        <li><strong>年紀大以後</strong>：廚房下櫃用抽屜、預留 IH 爐迴路；客廳、廚房燈光亮一點；浴室等 15～20 年翻修時改無障礙淋浴、加扶手</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <h2>跟統包、設計師要問的問題</h2>
+  <div class="panel">
+    <ul class="list" style="margin-top:0">
+      <li><strong>報價要逐項列：</strong>每一項的數量、單價、品牌、型號。只寫「浴室一式 30 萬」的報價不要接受，沒辦法比較。</li>
+      <li><strong>菸味怎麼處理：</strong>用什麼底漆、哪些東西要拆掉、保不保證處理到沒有味道。</li>
+      <li><strong>保留的地方先檢查：</strong>請對方看一下浴室有沒有滲水（問樓下 15 樓天花板有沒有水痕）、地板有沒有翹起或空心、廚具還能不能用。保留的東西有問題，等裝潢完才發現會很麻煩。</li>
+      <li><strong>水電：</strong>舊水管是什麼材質、哪些要換；新增幾個迴路；<strong>配電盤需不需要換新</strong>、有沒有漏電斷路器、契約容量夠不夠以後用 IH 爐；熱水器換哪一型、裝在哪。</li>
+      <li><strong>冷氣：</strong>三菱電機還是三菱重工、型號、每間房的噸數怎麼算（客廳要含 +1）、室外機放哪裡、銅管和排水管怎麼走。</li>
+      <li><strong>室內裝修許可：</strong>這棟是 6 層以上的集合住宅，如果動到隔間牆，可能要申請室內裝修審查。請對方確認需不需要、誰負責申請、費用多少。</li>
+      <li><strong>管委會規定：</strong>施工時間、保證金、電梯保護、垃圾清運方式，由誰去申請。</li>
+      <li><strong>工期和誰監工：</strong>總共多久、每天有沒有人在現場、多久跟你回報一次進度。</li>
+      <li><strong>過去作品：</strong>請對方給 2～3 個<strong>完工 1 年以上</strong>的案子，最好能去看現場或聯絡屋主。</li>
+      <li><strong>追加費用：</strong>什麼情況會追加、怎麼計價、要不要先經過你書面同意。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contract">
+  <h2>合約和付款</h2>
+  <div class="panel">
+    <ul class="list" style="margin-top:0">
+      <li><strong>至少找 3 家估價</strong>：統包和設計師都問，用同一份需求清單去比。</li>
+      <li><strong>用定型化契約</strong>：政府有「建築物室內裝修工程定型化契約範本」，可以要求照範本簽。</li>
+      <li><strong>分期付款，不要一次付清</strong>：例如簽約 20～30%、水電完成 20～30%、油漆、廚具和系統櫃完成 20～30%、完工驗收 10～20%，<strong>最後保留 5～10% 等驗收沒問題才付</strong>。</li>
+      <li><strong>合約要寫清楚</strong>：工程明細和報價單（當合約附件）、開工和完工日期、延遲罰則、保固範圍和年限、追加減帳方式。</li>
+      <li><strong>驗收</strong>：防水做積水測試、每個插座和開關都試、門窗開關順暢。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2>時程</h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>階段</th><th class="num">大約時間</th><th>做什麼</th></tr></thead>
+        <tbody>
+          <tr><td>交屋前</td><td data-label="時間" class="num">簽約後</td><td data-label="做什麼" class="wide">先找統包、設計師來現場丈量和估價（請屋主同意）；交屋後就能馬上開工。買賣合約寫明<strong>屋主搬空所有家具、櫃子、窗簾和雜物，空屋點交</strong>，沒搬走的清運費由屋主負擔；交屋當天確認</td></tr>
+          <tr><td>設計、比價</td><td data-label="時間" class="num">1～2 個月</td><td data-label="做什麼" class="wide">平面圖、材料、報價；確定版本後簽約</td></tr>
+          <tr><td>申請</td><td data-label="時間" class="num">2～6 週</td><td data-label="做什麼" class="wide">管委會施工申請；需要的話申請室內裝修許可</td></tr>
+          <tr><td>施工</td><td data-label="時間" class="num">約 1～1.5 個月</td><td data-label="做什麼" class="wide">保護、拆除 → 水電小改、熱水器 → 菸味處理、油漆 → 廚具、系統櫃、洗碗機、淨水 → 冷氣、暖風機、燈具 → 大清潔 → IKEA 櫃子進場</td></tr>
+          <tr><td>入住前</td><td data-label="時間" class="num">2～4 週</td><td data-label="做什麼" class="wide">驗收、修補、通風散甲醛，家具家電進場</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin:12px 0 0">從交屋到入住大約 2～3 個月。這段期間如果還在付房租，要算進預算。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>176 號 16 樓裝潢規劃・金額為 2025～2026 年北部中古屋翻修的大致行情，實際以報價為準</footer>
+</body>
+</html>
