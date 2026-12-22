@@ -110,12 +110,15 @@
     table.stack thead{display:none}
     table.stack{background:transparent}
     table.stack tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:6px 4px;box-shadow:var(--shadow)}
-    table.stack td{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:8px 12px;text-align:right}
+    table.stack td{display:block;border-bottom:1px dashed var(--line);padding:8px 12px;text-align:right;white-space:normal;overflow-wrap:anywhere}
+    table.stack td::after{content:"";display:block;clear:both}
     table.stack td:last-child{border-bottom:none}
-    table.stack td::before{content:attr(data-label);color:var(--muted);font-size:.82rem;text-align:left;flex:0 0 auto}
-    table.stack td:first-child{font-size:1.02rem;font-weight:700;justify-content:flex-start;text-align:left}
+    table.stack td::before{content:attr(data-label);float:left;margin-right:16px;color:var(--muted);font-size:.82rem;text-align:left;line-height:1.9}
+    table.stack td:first-child{font-size:1.02rem;font-weight:700;text-align:left}
     table.stack td:first-child::before{display:none}
-    table.stack td.wide{flex-direction:column;text-align:left;gap:2px}
+    table.stack td.wide{text-align:left}
+    table.stack td.wide::before{float:none;display:block;margin:0 0 2px;line-height:1.5}
+    table.stack td ul.list{text-align:left}
     .bars{height:140px;gap:6px}
   }
   @media print{
@@ -174,7 +177,7 @@
           <tr><td>環境</td><td data-label="內容" class="wide">淡水濕度高，冬天東北季風強；社區原本就是氣密窗</td></tr>
           <tr><td>特殊需求</td><td data-label="內容" class="wide">鋼琴：一個小孩時放次臥 2，兩個小孩時放客廳右側（可接耳機的鋼琴）；次臥都放雙人床；+1 放電腦桌或小孩書桌；冷氣＋落地式除濕機控制濕度</td></tr>
           <tr><td>家庭</td><td data-label="內容" class="wide">自住，打算住 20 年以上；未來可能有小孩；平常騎機車</td></tr>
-          <tr><td>收納</td><td data-label="內容" class="wide"><strong>次臥 1、次臥 2、玄關做系統櫃</strong>（次臥 2 等第二個小孩再做）；主臥、客廳、+1 用 IKEA 活動櫃；裝潢前先量好櫃子位置</td></tr>
+          <tr><td>收納</td><td data-label="內容" class="wide"><strong>次臥 1、次臥 2、玄關做系統櫃</strong>（次臥 2 等第二個小孩再做），臥室衣櫃都做<strong>頂天開放式吊掛</strong>；主臥、客廳、+1 用 IKEA 活動櫃；裝潢前先量好櫃子位置</td></tr>
         </tbody>
       </table>
     </div>
@@ -368,7 +371,7 @@
 </svg>
       <ul class="list">
         <li><strong>次臥 1、次臥 2 都當小孩房、放雙人床</strong>，床靠長邊；書桌都在 +1，房間只放床和衣櫃</li>
-        <li><strong>兩間次臥都做系統櫃</strong>（圖上綠色斜線）：下段是和床一樣高的掀蓋箱放棉被，上段拉門或開放吊掛；床旁留固定檯面當床頭櫃。玄關也做系統櫃</li>
+        <li><strong>兩間次臥都做系統櫃</strong>（圖上綠色斜線）：下段是和床一樣高的掀蓋箱放棉被，上段做<strong>頂天的開放式吊掛衣櫃</strong>；床旁留固定檯面當床頭櫃。玄關也做系統櫃</li>
         <li><strong>次臥 2 比較擠</strong>：雙人床旁剩約 60 公分走道；床頭做 20～25 公分深的系統床頭櫃，衣櫃放床尾、避開開門範圍，<strong>寬度大約 1 公尺</strong>；不夠的話床頭上方加吊櫃</li>
         <li><strong>+1 當讀書區</strong>：兩張小孩書桌靠一面牆，兩台電腦靠對面；中間約還有 1.5～2 公尺，但會比較擠。太擠就把一台電腦移到主臥</li>
         <li><strong>鋼琴放客廳右側的牆</strong>，選<strong>可以接耳機的鋼琴</strong>，小孩寫功課、家人看電視時戴耳機彈，不會互相干擾</li>
@@ -390,6 +393,9 @@
           <tr><td>次臥 1</td><td data-label="預留" class="wide">雙人床<strong>床頭兩側各一組插座</strong>、書桌旁一組；網路線一條；<strong>系統櫃床頭固定段的插座和 USB 位置，跟系統櫃廠商一起定</strong></td></tr>
           <tr><td>次臥 2</td><td data-label="預留" class="wide">和次臥 1 共用的長牆旁留插座給<strong>鋼琴和除濕機</strong>（一個小孩時是鋼琴室）；雙人床床頭兩側各一組插座（以後做系統床頭櫃時用得到）；網路線一條</td></tr>
           <tr><td>玄關</td><td data-label="預留" class="wide">玄關櫃旁一組插座（除濕、烘鞋機）；要做感應燈的話先拉線</td></tr>
+          <tr><td>掃地機器人</td><td data-label="預留" class="wide"><strong>非中國品牌在台灣目前查不到「自動上下水」的機型</strong>，所以先照「一般基地台」規劃：基地台旁一組插座，基地台兩側各留約 50 公分、前方約 1 公尺空地（放玄關、走道或客廳角落都可以）。<strong>保險做法</strong>：工作陽台旁順便預留一組給水和排水（幾千元）。LG 韓國的高階款有自動上下水套件，台灣如果引進，或 20 年內換成上下水機型，就用得到。<br><strong>家具底下</strong>：床、沙發、IKEA 櫃子底下留 <strong>10 公分以上</strong>（伊萊克斯 800 SLIM 機身 7.89 公分），不然就整個落地，不要留 3～10 公分那種卡住機器人的縫；次臥系統櫃的掀蓋箱直接落地或做踢腳板。<strong>門檻</strong>保持 2 公分以下</td></tr>
+          <tr><td>電視牆</td><td data-label="預留" class="wide">決定買<strong>電視</strong>（追劇多在下午到傍晚，朝南客廳那時陽光斜照，投影機看不清楚）。電視牆留 <strong>2 組插座、1 條網路線</strong>，再留一根<strong>預埋線管</strong>通到電腦桌，以後拉 HDMI 不用打牆；壁掛的話先確認牆是 RC 還是輕隔間，輕隔間要加強</td></tr>
+          <tr><td>客廳窗簾</td><td data-label="預留" class="wide"><strong>雙層窗簾</strong>：紗簾＋遮光簾，擋下午的斜陽和電視反光；窗簾盒或軌道在油漆前先定位</td></tr>
           <tr><td>客廳右側（兩個小孩時）</td><td data-label="預留" class="wide">以後放鋼琴的位置留<strong>一組插座</strong>（耳機式鋼琴要插電）和一組給除濕機；客廳冷氣裝在沙發上方那段牆</td></tr>
           <tr><td>冷氣</td><td data-label="預留" class="wide">主臥 2.5kW、次臥 1 和 2 各 2.2kW、客廳 8.0kW（客廳＋餐廳＋開放廚房＋1，約 13 坪）。客廳室內機的位置要讓風吹得到 +1，請師傅現場看；加一台循環扇效果更好</td></tr>
           <tr><td>燈具</td><td data-label="預留" class="wide">客廳、餐廳、+1 各自一顆燈、分開開關</td></tr>
@@ -452,7 +458,7 @@
           <tr><td>燈具</td><td data-label="預估" class="num">2～5 萬</td><td data-label="說明" class="wide">3 間房間、客廳、+1 都換<strong>可調色溫的 LED 吸頂燈</strong>（客廳、+1 分開開關），走道、廚房一起換；一顆約 0.3～0.8 萬</td></tr>
           <tr><td>保護工程、拆舊冷氣和燈具</td><td data-label="預估" class="num">1～3 萬</td><td data-label="說明" class="wide">電梯和走道保護。<strong>家具、櫃子、窗簾和雜物都請屋主搬走</strong>，只剩舊冷氣和燈具要拆；舊冷氣可以請經銷商換新時順便拆除回收</td></tr>
           <tr><td>全室大清潔、管委會保證金、雜項</td><td data-label="預估" class="num">2～4 萬</td><td data-label="說明" class="wide">完工後全室細清；保證金完工後退還</td></tr>
-          <tr><td><strong>系統櫃：次臥 1</strong></td><td data-label="預估" class="num">3～6 萬</td><td data-label="說明" class="wide">衣櫃加床頭櫃。<strong>下段和床一樣高的掀蓋箱</strong>放棉被，上段拉門或開放吊掛；床旁留一段固定檯面當床頭櫃，附插座和 USB</td></tr>
+          <tr><td><strong>系統櫃：次臥 1</strong></td><td data-label="預估" class="num">3～6 萬</td><td data-label="說明" class="wide">衣櫃加床頭櫃。<strong>下段和床一樣高的掀蓋箱</strong>放棉被，上段<strong>頂天開放式吊掛</strong>；床旁留一段固定檯面當床頭櫃，附插座和 USB</td></tr>
           <tr><td><strong>系統櫃：玄關</strong></td><td data-label="預估" class="num">3～6 萬</td><td data-label="說明" class="wide">鞋櫃做到天花板，留透氣孔；可以加穿鞋椅和感應燈</td></tr>
           <tr><td><strong>合計</strong></td><td data-label="合計" class="num key">約 79～144 萬</td><td data-label="說明" class="wide">大部分落在 <strong>105～120 萬</strong>，差最多的是廚具、冷氣和系統櫃。建議準備 120～125 萬含預備金。落地式除濕機、IKEA 櫃子算在家具家電</td></tr>
           <tr><td>以後：次臥 2 系統櫃</td><td data-label="預估" class="num">2.5～4.5 萬</td><td data-label="說明" class="wide"><strong>未算入合計，有第二個小孩時再做。</strong>床頭櫃 20～25 公分深，衣櫃放床尾、避開開門範圍，寬度約 1 公尺。系統櫃不用配合大裝潢，到時找廠商來量就好；這次先把床頭的插座拉好</td></tr>
@@ -580,7 +586,11 @@
               <li><strong>下段：和床一樣高（約 45～50 公分）的掀蓋箱</strong>，放棉被、換季衣物。房間走道窄，抽屜拉不開，所以用掀蓋</li>
               <li>掀蓋<strong>分段</strong>，每段 60～80 公分寬；每段加<strong>油壓棒</strong>，打開會撐住、不夾手</li>
               <li><strong>床旁留一段固定檯面</strong>當床頭櫃，放手機、檯燈；插座和 USB 做在這段，不要做在掀蓋上</li>
-              <li><strong>上段</strong>：拉門或開放式吊掛。衣服橫掛要 55～60 公分深；做淺的就用正面拉出式衣桿。拉門軌道多吃 8～10 公分深</li>
+              <li><strong>上段：頂天的開放式吊掛衣櫃</strong>（不做門）。從掀蓋箱上方做到天花板，中間用<strong>衣桿掛衣服</strong>，衣桿約離地 170～180 公分（掀蓋箱上方留約 120 公分掛上衣、襯衫）；衣桿上方到天花板做<strong>層板放換季的收納箱</strong>，或加一組<strong>下拉式衣桿</strong>（拉下來掛、推上去收），高處也能掛衣服</li>
+              <li>衣服橫掛要 <strong>55～60 公分深</strong>；房間太窄做不到的話，改用正面拉出式衣桿，深度約 35～40 公分就夠</li>
+              <li><strong>開放式的好處和缺點</strong>：通風好，淡水潮濕不容易悶出霉味，也比做門便宜；缺點是會積一點灰塵、衣服都看得到。<strong>每月打掃一次</strong>（層板擦一擦、衣服肩膀拍一拍）就夠；換季和很少穿的衣服用<strong>真空壓縮袋</strong>，收進下段掀蓋箱或上方層板，衣櫃只掛當季的衣服。不用另外做布簾</li>
+              <li>壓縮袋注意：衣服要<strong>完全乾透</strong>再收；<strong>羽絨外套、羊毛大衣不要長期壓扁</strong>（回不了原本的蓬鬆），西裝和正式服裝也不適合壓（會留下摺痕），這幾件掛著、套透氣防塵套就好；壓縮袋會慢慢漏氣，每次換季檢查一下</li>
+              <li>可以加 <strong>LED 燈條（感應式）</strong>，晚上拿衣服看得清楚；電源跟床頭插座一起拉</li>
               <li>板材要<strong>防潮</strong>（例如 P2），甲醛等級 <strong>F1</strong>；棉被箱底板或背板留透氣孔，放除濕包；不要貼外牆</li>
               <li>報價單要寫板材品牌、厚度、封邊方式、五金品牌和掀蓋油壓棒的規格；五金用台灣品牌就夠，問開關測試次數和保固年限</li>
               <li><strong>插座、開關、冷氣管線先和系統櫃一起規劃</strong>，櫃子背板在插座位置開孔</li>
@@ -589,6 +599,7 @@
           <tr><td>收納櫃（主臥、客廳、+1）</td><td data-label="品牌" class="wide">IKEA 活動櫃</td><td data-label="注意" class="wide">
             <ul class="list" style="margin:0">
               <li>便宜、能移動和重組，房間用途改變也跟得上</li>
+              <li><strong>主臥衣櫃也做頂天開放式</strong>：可以用 IKEA <strong>BOAXEL</strong>（牆上裝軌道，層板和衣桿掛在軌道上，高度自己調，最容易做到接近天花板），或 PAX 開放式框架（最高 236 公分，上方到天花板用層板或收納箱補）。BOAXEL 全靠牆壁承重，<strong>一定要裝在水泥牆</strong>，輕隔間不行</li>
               <li><strong>高櫃一定要固定在牆上</strong>（台灣有地震），用附的防倒五金。先確認是<strong>水泥牆還是輕隔間</strong>，輕隔間要用專用錨栓</li>
               <li>淡水潮濕：衣櫃不要貼外牆，離牆 3～5 公分，櫃內放除濕包；塑合板長期吸濕會膨脹</li>
               <li><strong>裝潢前先量好櫃子位置</strong>，插座、開關、冷氣管線不要被櫃子擋住</li>
@@ -625,6 +636,24 @@
             <ul class="list" style="margin:0">
               <li>鋼琴房優先放一台，濕度維持 45～60%</li>
               <li>選一級能效、有連續排水功能的，不用天天倒水</li>
+            </ul></td></tr>
+          <tr><td>掃地機器人（家電，另外買）</td><td data-label="品牌" class="wide">條件：<strong>非中國品牌</strong>，基地台要能<strong>熱水洗拖布、熱風烘乾、自動集塵</strong><br><strong>首選：伊萊克斯 安心管家 800 SLIM（EFR82224）</strong>（瑞典，約 1.85～2.19 萬）<br>備選：Dyson R2 Nurovi Wash+Dry（英國）、三星 Bespoke Jet Bot Combo（韓國，約 5.5 萬）<br><strong>中國品牌唯一推薦：石頭 Roborock Saros 20 水立方</strong>（約 3.3～3.5 萬，<strong>自動上下水</strong>）</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li><strong>伊萊克斯 800 SLIM</strong>：70°C 熱水洗拖布、熱風烘乾、自動集塵、自動加清潔劑；機身 <strong>7.89 公分</strong>，家具底下留 10 公分就進得去；機身沒有麥克風、影像不上傳雲端</li>
+              <li>Dyson R2：75°C 熱水洗、45°C 熱風烘、集塵約 90 天；台灣有沒有賣要再查</li>
+              <li>三星：蒸氣洗拖布、熱風烘乾，最貴；台灣現在有沒有賣新款要再查</li>
+              <li>LG 韓國的高階款有同樣功能，還能加<strong>自動上下水套件</strong>，台灣還沒賣；入住前如果引進，工作陽台預留的給排水就用得到</li>
+              <li>非中國品牌都<strong>沒有自動上下水</strong>，要定期自己加清水、倒髒水</li>
+              <li><strong>石頭 Saros 20 水立方</strong>：100°C 熱水洗拖布、熱風烘乾、自動集塵，而且<strong>自動上下水</strong>，接工作陽台預留的給排水。資安是中國品牌裡做得最完整的：有 TÜV 萊茵 IoT 資安與隱私認證（EN 303 645）、UL 資安鑽石級認證，韓國消費者院測試主流品牌時，石頭旗艦機沒有發現漏洞。不需要上下水的話，同品牌 Qrevo EdgeC（約 1.6 萬）也有熱水洗、熱風烘</li>
+              <li>買中國品牌時：買<strong>台灣公司貨</strong>；掃地機器人接<strong>訪客 Wi-Fi 或獨立的 IoT 網路</strong>，不跟電腦同一個網路；鏡頭和語音功能用不到就關掉；韌體保持更新</li>
+              <li>可以現在買，在舊家先用，搬家後重新建地圖；趁雙 11、週年慶買</li>
+            </ul></td></tr>
+          <tr><td>電視（家電，另外買）</td><td data-label="品牌" class="wide">Sony、Samsung、LG、Panasonic</td><td data-label="注意" class="wide">
+            <ul class="list" style="margin:0">
+              <li>沙發到電視約 3～3.5 公尺，<strong>65 吋</strong>剛好，75 吋也可以</li>
+              <li>選<strong>亮度高、抗反光</strong>的面板，下午有陽光也看得清楚</li>
+              <li>只追劇的話內建喇叭通常夠，想要人聲清楚再加聲霸</li>
+              <li>入住前趁週年慶或雙 11 買</li>
             </ul></td></tr>
         </tbody>
       </table>
@@ -973,7 +1002,8 @@
         <li>廚房要開放式還是封閉式？常不常煮飯？</li>
         <li>衣服怎麼乾：陽台曬、烘衣機、還是除濕機加室內曬？</li>
         <li>收納：鞋子、行李箱、吸塵器、嬰兒車放哪裡？</li>
-        <li>客廳要電視還是投影？</li>
+        <li><strong>掃地機器人</strong>：會買，非中國品牌、一般基地台（不用上下水）。基地台位置和家具底下的高度，見上面「要先預留的」</li>
+        <li>客廳：<strong>電視</strong>（追劇多在下午到傍晚，朝南客廳太亮，不適合投影機）；客廳做雙層窗簾</li>
       </ul>
     </div>
     <div class="panel">
